@@ -21,13 +21,14 @@ Then the messages arrive: *"rang photo jaisa nahi"*, *"bahut tight hai"*. Parcel
 3. A colour check measures the product's main colours in both images (CIEDE2000 in Lab) and flags a shade change, with fabric crops side by side as evidence.
 4. Every caption claim is sorted into *visible* (colour, print, sleeves) or *needs proof* (fabric, fit). Claims without proof are marked *claim without evidence*, never "false".
 5. TruthList writes corrected listing text using only what the real photo shows and the facts given, with the real shade named (for example "grey-green", not the AI image's "blue"). The seller decides on each item (Accept / Edit / Keep) and approves the final text. *Keep* never turns a problem into a pass.
-6. After approval, a re-check shows which flagged claims are gone and which the seller chose to keep, and the listing can be copied for Instagram or WhatsApp in one tap.
+6. After approval, a re-check shows which flagged claims are gone and which the seller chose to keep, and the listing can be copied for Instagram or shared on WhatsApp in one tap.
 
 **After the sale: learn**
-7. Paste customer DMs in Hinglish, Hindi or English. TruthList groups them, shows an original quote for each group and the listing line it most likely points to ("5 of 15 messages: runs small, likely linked to *True to size*"), and suggests a fix to accept. Delivery problems and praise are kept apart.
+7. Paste customer DMs in Hinglish, Hindi or English. TruthList groups them, shows an original quote for each group and the listing words they most likely point to ("5 of 15 messages: runs small, likely linked to *True to size*"), suggests a fix to accept, and writes a short reply in the customers' own language that opens in WhatsApp with one tap. Delivery problems and praise are kept apart.
+8. Got a voice note? Record it in the browser or upload the WhatsApp voice note. TruthList listens, tells you what the customer said and which listing words it points to, suggests a fix and a reply (WhatsApp or read aloud).
 
 **On Telegram**
-8. Sellers forward a customer's voice note or message to the TruthList bot. It replies with what the customer said, the issue, the listing line it most likely points to and a fix. The current listing is kept in the chat's pinned message (`/listing your caption`), so the bot needs no database.
+9. Sellers forward a customer's voice note or message to the TruthList bot. It replies with what the customer said, the issue, the listing line it most likely points to and a fix. The current listing is kept in the chat's pinned message (`/listing your caption`), so the bot needs no database.
 
 ## Why two checks
 
