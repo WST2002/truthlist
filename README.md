@@ -20,10 +20,14 @@ Then the messages arrive: *"rang photo jaisa nahi"*, *"bahut tight hai"*. Parcel
 2. Gemini describes the product in each image and lists only the differences a buyer would notice. Anything the AI image shows that the real photo cannot (a cropped hem, a hidden back) is marked *not in the real photo*.
 3. A colour check measures the product's main colours in both images (CIEDE2000 in Lab) and flags a shade change, with fabric crops side by side as evidence.
 4. Every caption claim is sorted into *visible* (colour, print, sleeves) or *needs proof* (fabric, fit). Claims without proof are marked *claim without evidence*, never "false".
-5. TruthList writes corrected listing text using only what the real photo shows and the facts given. The seller decides on each item (Accept / Edit / Keep) and approves the final text. *Keep* never turns a problem into a pass.
+5. TruthList writes corrected listing text using only what the real photo shows and the facts given, with the real shade named (for example "grey-green", not the AI image's "blue"). The seller decides on each item (Accept / Edit / Keep) and approves the final text. *Keep* never turns a problem into a pass.
+6. After approval, a re-check shows which flagged claims are gone and which the seller chose to keep, and the listing can be copied for Instagram or WhatsApp in one tap.
 
 **After the sale: learn**
-6. Paste customer DMs in Hinglish, Hindi or English. TruthList groups them, shows an original quote for each group and the listing line it most likely points to ("5 of 15 messages: runs small, likely linked to *True to size*"), and suggests a fix to accept. Delivery problems and praise are kept apart.
+7. Paste customer DMs in Hinglish, Hindi or English. TruthList groups them, shows an original quote for each group and the listing line it most likely points to ("5 of 15 messages: runs small, likely linked to *True to size*"), and suggests a fix to accept. Delivery problems and praise are kept apart.
+
+**On Telegram**
+8. Sellers forward a customer's voice note or message to the TruthList bot. It replies with what the customer said, the issue, the listing line it most likely points to and a fix. The current listing is kept in the chat's pinned message (`/listing your caption`), so the bot needs no database.
 
 ## Why two checks
 
@@ -37,6 +41,7 @@ In our test, image comparison by a vision model alone missed shade changes under
 | AI | Gemini via `@google/genai`, one request per check with a fixed JSON schema (validated with zod); model chain 3.8 Flash → 3.7 Flash → 3.6 Flash → 3.5 Flash → 3.5 Flash-Lite with a time limit per model |
 | Colour check | In the browser with culori: product box from Gemini, skin-like pixels removed, k-means (k = 3) in Lab, matched clusters, weighted CIEDE2000 |
 | Photos | Resized in the browser (EXIF rotation applied) so uploads stay small |
+| Telegram | Webhook route that checks Telegram's secret header, answers at once and does the AI work after the response; voice notes (OGG/Opus) go straight to Gemini as audio |
 | Samples | Real product photos (Unsplash licence) with the AI store images made from them, and saved real check results so the demo works even when the AI is busy |
 
 ## Run it locally
@@ -50,8 +55,9 @@ npm run dev
 Tests:
 
 ```bash
-npm test            # unit + saved-sample regression tests
-LIVE=1 npm run test:live   # calls Gemini on two sample listings
+npm test                   # unit + saved-sample regression tests
+npm run e2e                # end-to-end + accessibility tests (desktop and phone) against the live site
+LIVE=1 npm run test:live   # calls Gemini on sample listings and a Hinglish message
 ```
 
 ---
