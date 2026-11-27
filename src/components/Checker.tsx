@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { CheckResult } from "@/lib/check-schema";
 import { compareColour, type Box, type ColourCheck } from "@/lib/colour";
-import { prepareFromUrl, prepareImage, type PreparedImage } from "@/lib/image-client";
+import { cropBox, prepareFromUrl, prepareImage, type PreparedImage } from "@/lib/image-client";
 import { buildIssues, overallVerdict, type Issue } from "@/lib/report";
 import { SAMPLES, sampleImage } from "@/lib/samples";
 import { ComplaintsPanel } from "./ComplaintsPanel";
@@ -86,7 +86,12 @@ export function Checker() {
   async function run(r: PreparedImage, a: PreparedImage, cap: string, fa: string, sid?: string) {
     const { result, model, cached } = await fetchCheck(r, a, cap, fa, sid);
     const colour = compareColour(r.pixels, result.product_box_real as Box, a.pixels, result.product_box_ai as Box);
-    setReport({ result, colour, issues: buildIssues(result, colour), model, cached });
+    const issues = buildIssues(result, colour).map((i) =>
+      i.source === "colour"
+        ? { ...i, crops: { real: cropBox(r, result.product_box_real as Box), ai: cropBox(a, result.product_box_ai as Box) } }
+        : i,
+    );
+    setReport({ result, colour, issues, model, cached });
   }
 
   async function check() {

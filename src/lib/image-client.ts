@@ -35,3 +35,22 @@ export async function prepareFromUrl(url: string): Promise<PreparedImage> {
   if (!res.ok) throw new Error(`Could not load ${url}`);
   return prepareImage(await res.blob());
 }
+
+/** Square crop from the middle of a product box (0-1000 scale), used as visual evidence. */
+export function cropBox(img: PreparedImage, box: [number, number, number, number], size = 220): string {
+  const [y0, x0, y1, x1] = box;
+  const w = ((x1 - x0) / 1000) * img.pixels.width;
+  const h = ((y1 - y0) / 1000) * img.pixels.height;
+  const side = Math.max(8, Math.min(w, h) * 0.45);
+  const cx = ((x0 + x1) / 2000) * img.pixels.width;
+  const cy = ((y0 + y1) / 2000) * img.pixels.height;
+  const src = document.createElement("canvas");
+  src.width = img.pixels.width;
+  src.height = img.pixels.height;
+  src.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(img.pixels.data), img.pixels.width, img.pixels.height), 0, 0);
+  const out = document.createElement("canvas");
+  out.width = size;
+  out.height = size;
+  out.getContext("2d")!.drawImage(src, cx - side / 2, cy - side / 2, side, side, 0, 0, size, size);
+  return out.toDataURL("image/jpeg", 0.85);
+}

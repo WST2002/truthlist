@@ -26,6 +26,17 @@ export function IssueCard({ issue, decision, onDecide }: { issue: Issue; decisio
         <h3 className="font-semibold">{issue.title}</h3>
       </div>
       <p className="mt-2 text-sm leading-relaxed text-ink/80">{issue.detail}</p>
+      {issue.crops && (
+        <div className="mt-3 grid max-w-sm grid-cols-2 gap-2">
+          {(["real", "ai"] as const).map((k) => (
+            <figure key={k} className="overflow-hidden rounded-lg border border-line">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={issue.crops![k]} alt={k === "real" ? "Fabric in the real photo" : "Fabric in the AI image"} className="aspect-square w-full object-cover" />
+              <figcaption className="px-2 py-1 text-xs text-muted">{k === "real" ? "Real photo" : "AI image"}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
       {issue.evidence && (
         <div className="mt-3 flex items-center gap-3 text-xs text-muted">
           <Swatch hex={issue.evidence.real} label="Real" />

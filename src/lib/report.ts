@@ -9,6 +9,7 @@ export type Issue = {
   title: string;
   detail: string;
   evidence?: { real: string; ai: string };
+  crops?: { real: string; ai: string };
   source: "image" | "colour" | "claim" | "missing";
 };
 
