@@ -4,8 +4,8 @@ export type Decision = "accept" | "edit" | "keep";
 
 const BADGE: Record<IssueStatus, { label: string; className: string }> = {
   mismatch: { label: "Mismatch", className: "bg-warn text-white" },
-  please_confirm: { label: "Please confirm", className: "bg-amber-500 text-white" },
-  cannot_confirm: { label: "Not in real photo", className: "bg-amber-600 text-white" },
+  please_confirm: { label: "Please confirm", className: "bg-amber-700 text-white" },
+  cannot_confirm: { label: "Not in real photo", className: "bg-amber-800 text-white" },
   claim_without_evidence: { label: "Claim without evidence", className: "bg-slate-600 text-white" },
   missing: { label: "Missing", className: "bg-slate-200 text-slate-800" },
 };
