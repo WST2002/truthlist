@@ -10,6 +10,7 @@ import { SAMPLES, sampleImage } from "@/lib/samples";
 import { ComplaintsPanel } from "./ComplaintsPanel";
 import { IssueCard, type Decision } from "./IssueCard";
 import { ListingCard } from "./ListingCard";
+import { useLang } from "./LangContext";
 import { RecentChecks } from "./RecentChecks";
 
 type Report = { id: string; result: CheckResult; colour: ColourCheck | null; issues: Issue[]; model: string; cached: boolean };
@@ -35,6 +36,7 @@ async function fetchCheck(real: PreparedImage, ai: PreparedImage, caption: strin
 }
 
 export function Checker() {
+  const { t } = useLang();
   const [real, setReal] = useState<PreparedImage | null>(null);
   const [ai, setAi] = useState<PreparedImage | null>(null);
   const [caption, setCaption] = useState("");
@@ -66,8 +68,8 @@ export function Checker() {
   useEffect(() => {
     if (!busy) return;
     const started = Date.now();
-    const t = setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
-    return () => { clearInterval(t); setElapsed(0); };
+    const timer = setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
+    return () => { clearInterval(timer); setElapsed(0); };
   }, [busy]);
 
   function reset() {
@@ -131,7 +133,7 @@ export function Checker() {
 
   async function check() {
     if (!real || !ai || caption.trim().length < 3) {
-      setError("Add the real photo, the AI image and the listing caption first.");
+      setError(t("needInputs"));
       return;
     }
     reset();
@@ -154,8 +156,8 @@ export function Checker() {
     <div className="space-y-8">
       <RecentChecks entries={history} onClear={() => saveHistory([])} />
       <section aria-labelledby="samples" className="rounded-2xl border border-line bg-card p-5">
-        <h2 id="samples" className="text-sm font-semibold uppercase tracking-wide text-muted">Try a sample listing</h2>
-        <p className="mt-1 text-sm text-muted">Real product photos and the AI store images made from them. Samples open a saved result of a real check, so they load instantly; your own listing below is checked live.</p>
+        <h2 id="samples" className="text-sm font-semibold uppercase tracking-wide text-muted">{t("samplesTitle")}</h2>
+        <p className="mt-1 text-sm text-muted">{t("samplesText")}</p>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {SAMPLES.map((s) => (
             <button
@@ -174,27 +176,27 @@ export function Checker() {
       </section>
 
       <section aria-labelledby="own" className="rounded-2xl border border-line bg-card p-5">
-        <h2 id="own" className="text-sm font-semibold uppercase tracking-wide text-muted">Or check your own listing</h2>
+        <h2 id="own" className="text-sm font-semibold uppercase tracking-wide text-muted">{t("ownTitle")}</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <PhotoInput label="Real photo of the product" hint="Taken with your phone, not edited" image={real} onPick={(f) => pick("real", f)} />
-          <PhotoInput label="AI store image" hint="The image buyers will see" image={ai} onPick={(f) => pick("ai", f)} />
+          <PhotoInput label={t("realLabel")} hint={t("realHint")} image={real} onPick={(f) => pick("real", f)} />
+          <PhotoInput label={t("aiLabel")} hint={t("aiHint")} image={ai} onPick={(f) => pick("ai", f)} />
         </div>
-        <label className="mt-4 block text-sm font-medium" htmlFor="caption">Listing caption</label>
+        <label className="mt-4 block text-sm font-medium" htmlFor="caption">{t("captionLabel")}</label>
         <textarea
           id="caption"
           value={caption}
           onChange={(e) => { setCaption(e.target.value); setReport(null); }}
           rows={3}
-          placeholder="Pure cotton kurti, true to size, sky blue with white flowers"
+          placeholder={t("captionPlaceholder")}
           className="mt-1 w-full rounded-xl border border-line bg-paper p-3 text-base outline-none focus:border-accent"
         />
-        <label className="mt-3 block text-sm font-medium" htmlFor="facts">Facts you can prove <span className="font-normal text-muted">(optional: fabric, size chart, care)</span></label>
-        <p id="facts-hint" className="text-xs text-muted">Claims like &ldquo;pure cotton&rdquo; or &ldquo;true to size&rdquo; count as proven only when you add them here, for example from the fabric label or your size chart.</p>
+        <label className="mt-3 block text-sm font-medium" htmlFor="facts">{t("factsLabel")} <span className="font-normal text-muted">{t("factsOptional")}</span></label>
+        <p id="facts-hint" className="text-xs text-muted">{t("factsHint")}</p>
         <input
           id="facts"
           value={facts}
           onChange={(e) => { setFacts(e.target.value); setReport(null); }}
-          placeholder="Fabric: 100% cotton (label). Size M: chest 38 in"
+          placeholder={t("factsPlaceholder")}
           aria-describedby="facts-hint"
           className="mt-1 w-full rounded-xl border border-line bg-paper p-3 text-base outline-none focus:border-accent"
         />
@@ -204,15 +206,15 @@ export function Checker() {
           disabled={busy}
           className="mt-5 w-full rounded-xl bg-accent px-5 py-3 text-base font-semibold text-white transition hover:bg-accent-dark disabled:opacity-60 sm:w-auto"
         >
-          {busy ? "Checking the listing…" : "Check this listing"}
+          {busy ? t("checking") : t("checkButton")}
         </button>
         {error && <p role="alert" className="mt-3 rounded-lg bg-warn-soft p-3 text-sm text-warn">{error}</p>}
       </section>
 
       {busy && !report && (
         <div ref={progressRef} className="rounded-2xl border border-line bg-card p-5 text-center" aria-live="polite">
-          <p className="animate-pulse font-medium">Comparing the real photo with the AI image and reading the caption…</p>
-          <p className="mt-1 text-sm text-muted">{elapsed}s · a close look can take up to a minute</p>
+          <p className="animate-pulse font-medium">{t("progress")}</p>
+          <p className="mt-1 text-sm text-muted">{t("progressTime", { s: elapsed })}</p>
         </div>
       )}
 
@@ -220,17 +222,17 @@ export function Checker() {
         <section ref={resultRef} aria-labelledby="result" className="scroll-mt-4 space-y-5">
           <div className={`rounded-2xl p-5 ${verdict === "matches" ? "bg-ok-soft" : "bg-warn-soft"}`}>
             <h2 id="result" className="text-xl font-semibold">
-              {verdict === "matches" ? "The AI image matches the real product" : "This listing needs a look before it goes live"}
+              {verdict === "matches" ? t("verdictOk") : t("verdictReview")}
             </h2>
             <p className="mt-1 text-sm text-muted">
-              {report.issues.filter((i) => i.status !== "missing").length} things to check · shade distance {report.colour?.deltaE ?? "n/a"}
-              {report.cached ? " · saved result of a real check (sample)" : " · checked live just now"}
+              {t("summary", { n: report.issues.filter((i) => i.status !== "missing").length, d: report.colour?.deltaE ?? "n/a" })}
+              {report.cached ? t("savedSample") : t("liveNow")}
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <Figure src={real.url} label="Real photo" />
-            <Figure src={ai.url} label="AI store image" />
+            <Figure src={real.url} label={t("realPhoto")} />
+            <Figure src={ai.url} label={t("aiImage")} />
           </div>
 
           <ol className="space-y-3">

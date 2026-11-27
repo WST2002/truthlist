@@ -1,47 +1,50 @@
+"use client";
+
+import type { Key } from "@/lib/i18n";
+import { issueText } from "@/lib/issue-text";
 import type { Issue, IssueStatus } from "@/lib/report";
+import { useLang } from "./LangContext";
 
 export type Decision = "accept" | "edit" | "keep";
 
-const BADGE: Record<IssueStatus, { label: string; className: string }> = {
-  mismatch: { label: "Mismatch", className: "bg-warn text-white" },
-  please_confirm: { label: "Please confirm", className: "bg-amber-700 text-white" },
-  cannot_confirm: { label: "Not in real photo", className: "bg-amber-800 text-white" },
-  claim_without_evidence: { label: "Claim without evidence", className: "bg-slate-600 text-white" },
-  missing: { label: "Missing", className: "bg-slate-200 text-slate-800" },
+const BADGE: Record<IssueStatus, { label: Key; className: string }> = {
+  mismatch: { label: "badgeMismatch", className: "bg-warn text-white" },
+  please_confirm: { label: "badgeConfirm", className: "bg-amber-700 text-white" },
+  cannot_confirm: { label: "badgeNotInReal", className: "bg-amber-800 text-white" },
+  claim_without_evidence: { label: "badgeNoProof", className: "bg-slate-600 text-white" },
+  missing: { label: "badgeMissing", className: "bg-slate-200 text-slate-800" },
 };
 
-const DECISION_TEXT: Record<Decision, string> = {
-  accept: "Fix accepted",
-  edit: "You will edit it",
-  keep: "Kept as is (warning noted)",
-};
+const DECISION_TEXT: Record<Decision, Key> = { accept: "decidedAccept", edit: "decidedEdit", keep: "decidedKeep" };
 
 export function IssueCard({ issue, decision, onDecide }: { issue: Issue; decision?: Decision; onDecide: (d: Decision) => void }) {
+  const { lang, t } = useLang();
   const badge = BADGE[issue.status];
+  const { title, detail } = issueText(issue, lang);
   const actionable = issue.status !== "missing";
   return (
     <li className="rounded-xl border border-line bg-card p-4">
       <div className="flex flex-wrap items-center gap-2">
-        <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${badge.className}`}>{badge.label}</span>
-        <h3 className="font-semibold">{issue.title}</h3>
+        <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${badge.className}`}>{t(badge.label)}</span>
+        <h3 className="font-semibold">{title}</h3>
       </div>
-      <p className="mt-2 text-sm leading-relaxed text-ink/80">{issue.detail}</p>
+      <p className="mt-2 text-sm leading-relaxed text-ink/80">{detail}</p>
       {issue.crops && (
         <div className="mt-3 grid max-w-sm grid-cols-2 gap-2">
           {(["real", "ai"] as const).map((k) => (
             <figure key={k} className="overflow-hidden rounded-lg border border-line">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={issue.crops![k]} alt={k === "real" ? "Fabric in the real photo" : "Fabric in the AI image"} className="aspect-square w-full object-cover" />
-              <figcaption className="px-2 py-1 text-xs text-muted">{k === "real" ? "Real photo" : "AI image"}</figcaption>
+              <img src={issue.crops![k]} alt={k === "real" ? t("fabricReal") : t("fabricAi")} className="aspect-square w-full object-cover" />
+              <figcaption className="px-2 py-1 text-xs text-muted">{k === "real" ? t("realPhoto") : t("ai")}</figcaption>
             </figure>
           ))}
         </div>
       )}
       {issue.evidence && (
         <div className="mt-3 flex items-center gap-3 text-xs text-muted">
-          <Swatch hex={issue.evidence.real} label="Real" />
+          <Swatch hex={issue.evidence.real} label={t("real")} />
           <span aria-hidden>→</span>
-          <Swatch hex={issue.evidence.ai} label="AI image" />
+          <Swatch hex={issue.evidence.ai} label={t("ai")} />
         </div>
       )}
       {actionable && (
@@ -57,7 +60,7 @@ export function IssueCard({ issue, decision, onDecide }: { issue: Issue; decisio
               {d}
             </button>
           ))}
-          {decision && <span className="text-xs text-muted">{DECISION_TEXT[decision]}</span>}
+          {decision && <span className="text-xs text-muted">{t(DECISION_TEXT[decision])}</span>}
         </div>
       )}
     </li>
