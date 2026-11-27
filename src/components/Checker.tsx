@@ -5,7 +5,7 @@ import type { CheckResult } from "@/lib/check-schema";
 import { compareColour, shadeName, type Box, type ColourCheck } from "@/lib/colour";
 import { newEntryId, parseHistory, readHistoryRaw, saveHistory, subscribeHistory, titleFromCaption, upsertEntry, type HistoryEntry } from "@/lib/history";
 import { cropBox, prepareFromUrl, prepareImage, thumbnail, type PreparedImage } from "@/lib/image-client";
-import { buildIssues, overallVerdict, recheckListing, withTrueShade, type Issue } from "@/lib/report";
+import { buildIssues, draftFromDecisions, overallVerdict, recheckListing, type Issue } from "@/lib/report";
 import { SAMPLES, sampleImage } from "@/lib/samples";
 import { ComplaintsPanel } from "./ComplaintsPanel";
 import { IssueCard, type Decision } from "./IssueCard";
@@ -47,6 +47,7 @@ export function Checker() {
   const [report, setReport] = useState<Report | null>(null);
   const [decisions, setDecisions] = useState<Record<string, Decision>>({});
   const [finalText, setFinalText] = useState<string | null>(null);
+  const [draftOverride, setDraftOverride] = useState<string | null>(null);
   const [elapsed, setElapsed] = useState(0);
   const historyRaw = useSyncExternalStore(subscribeHistory, readHistoryRaw, () => null);
   const history = useMemo(() => parseHistory(historyRaw), [historyRaw]);
@@ -76,6 +77,7 @@ export function Checker() {
     setReport(null);
     setDecisions({});
     setFinalText(null);
+    setDraftOverride(null);
     setError("");
   }
 
@@ -149,15 +151,17 @@ export function Checker() {
 
   const verdict = report ? overallVerdict(report.issues) : null;
   const trueShade = report?.colour?.flagged && report.colour.real[0] ? shadeName(report.colour.real[0].hex) : null;
-  const suggested = report ? (trueShade ? withTrueShade(report.result.corrected_text, trueShade) : report.result.corrected_text) : "";
+  const draft = draftOverride ?? (report ? draftFromDecisions(report.result.corrected_text, trueShade, report.issues, decisions) : "");
+  const missing = report ? report.issues.filter((i) => i.status === "missing") : [];
+  const sampleTitle = SAMPLES.find((x) => x.id === sampleId)?.title;
   const decided = report ? report.issues.filter((i) => i.status !== "missing").every((i) => decisions[i.id]) : false;
 
   return (
     <div className="space-y-8">
-      <RecentChecks entries={history} onClear={() => saveHistory([])} />
-      <section aria-labelledby="samples" className="rounded-2xl border border-line bg-card p-5">
+      <section id="samples-section" aria-labelledby="samples" className="scroll-mt-4 rounded-2xl border border-line bg-card p-5">
         <h2 id="samples" className="text-sm font-semibold uppercase tracking-wide text-muted">{t("samplesTitle")}</h2>
         <p className="mt-1 text-sm text-muted">{t("samplesText")}</p>
+        <p className="mt-1 text-sm font-medium text-accent-dark">{t("sampleTap")}</p>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {SAMPLES.map((s) => (
             <button
@@ -175,8 +179,9 @@ export function Checker() {
         </div>
       </section>
 
-      <section aria-labelledby="own" className="rounded-2xl border border-line bg-card p-5">
+      <section id="own-section" aria-labelledby="own" className="scroll-mt-4 rounded-2xl border border-line bg-card p-5">
         <h2 id="own" className="text-sm font-semibold uppercase tracking-wide text-muted">{t("ownTitle")}</h2>
+        {sampleTitle && <p className="mt-2 rounded-lg bg-paper p-3 text-sm text-muted">{t("sampleInForm", { title: sampleTitle })}</p>}
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <PhotoInput label={t("realLabel")} hint={t("realHint")} image={real} onPick={(f) => pick("real", f)} />
           <PhotoInput label={t("aiLabel")} hint={t("aiHint")} image={ai} onPick={(f) => pick("ai", f)} />
@@ -192,10 +197,11 @@ export function Checker() {
         />
         <label className="mt-3 block text-sm font-medium" htmlFor="facts">{t("factsLabel")} <span className="font-normal text-muted">{t("factsOptional")}</span></label>
         <p id="facts-hint" className="text-xs text-muted">{t("factsHint")}</p>
-        <input
+        <textarea
           id="facts"
           value={facts}
           onChange={(e) => { setFacts(e.target.value); setReport(null); }}
+          rows={2}
           placeholder={t("factsPlaceholder")}
           aria-describedby="facts-hint"
           className="mt-1 w-full rounded-xl border border-line bg-paper p-3 text-base outline-none focus:border-accent"
@@ -235,8 +241,9 @@ export function Checker() {
             <Figure src={ai.url} label={t("aiImage")} />
           </div>
 
+          <p className="rounded-xl border border-line bg-card p-3 text-sm text-muted">{t("decideLegend")}</p>
           <ol className="space-y-3">
-            {report.issues.map((issue) => (
+            {report.issues.filter((i) => i.status !== "missing").map((issue) => (
               <IssueCard
                 key={issue.id}
                 issue={issue}
@@ -246,10 +253,20 @@ export function Checker() {
             ))}
           </ol>
 
+          {missing.length > 0 && (
+            <section aria-labelledby="missing" className="rounded-xl border border-line bg-card p-4">
+              <h3 id="missing" className="font-semibold">{t("missingTitle")}</h3>
+              <p className="mt-1 text-sm text-muted">{t("missingText")}</p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+                {missing.map((m) => <li key={m.id}>{m.detail}</li>)}
+              </ul>
+            </section>
+          )}
+
           <ListingCard
-            key={suggested}
             before={caption}
-            suggested={suggested}
+            draft={draft}
+            onDraft={setDraftOverride}
             trueShade={trueShade}
             finalText={finalText}
             recheck={finalText === null ? [] : recheckListing(finalText, report.issues)}
@@ -269,21 +286,26 @@ export function Checker() {
           />
         </section>
       )}
+      <RecentChecks entries={history} onClear={() => saveHistory([])} />
     </div>
   );
 }
 
 function PhotoInput({ label, hint, image, onPick }: { label: string; hint: string; image: PreparedImage | null; onPick: (f: File | undefined) => void }) {
+  const { t } = useLang();
   return (
     <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line bg-paper p-4 text-center transition hover:border-accent">
       {image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={image.url} alt={label} className="h-40 w-full rounded-lg object-contain" />
+        <img src={image.url} alt={label} className="h-32 w-full rounded-lg object-contain sm:h-40" />
       ) : (
-        <span className="flex h-40 items-center text-4xl text-muted" aria-hidden>＋</span>
+        <span className="flex h-24 flex-col items-center justify-center gap-1 text-accent sm:h-36" aria-hidden>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+        </span>
       )}
       <span className="text-sm font-medium">{label}</span>
       <span className="text-xs text-muted">{hint}</span>
+      <span className="rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent-dark">{image ? t("tapToChange") : t("tapToAdd")}</span>
       <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => onPick(e.target.files?.[0])} />
     </label>
   );

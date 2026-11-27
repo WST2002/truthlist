@@ -6,7 +6,8 @@ import { useLang } from "./LangContext";
 
 export function ListingCard({
   before,
-  suggested,
+  draft,
+  onDraft,
   trueShade,
   finalText,
   recheck,
@@ -14,7 +15,8 @@ export function ListingCard({
   onApprove,
 }: {
   before: string;
-  suggested: string;
+  draft: string;
+  onDraft: (text: string) => void;
   trueShade: string | null;
   finalText: string | null;
   recheck: RecheckItem[];
@@ -22,7 +24,6 @@ export function ListingCard({
   onApprove: (text: string) => void;
 }) {
   const { t } = useLang();
-  const [draft, setDraft] = useState(suggested);
   const [copied, setCopied] = useState(false);
   const shadeLine = trueShade ? `Colour: ${trueShade}, as in the real photo.` : null;
   const kept = recheck.filter((r) => r.stillThere);
@@ -52,14 +53,14 @@ export function ListingCard({
           <textarea
             id="draft"
             value={draft}
-            onChange={(e) => setDraft(e.target.value)}
+            onChange={(e) => onDraft(e.target.value)}
             rows={4}
             className="mt-1 w-full rounded-xl border border-line bg-paper p-3 text-sm outline-none focus:border-accent"
           />
           {shadeLine && trueShade && !draft.toLowerCase().includes(trueShade.toLowerCase()) && (
             <button
               type="button"
-              onClick={() => setDraft((d) => `${d.trim()} ${shadeLine}`.trim())}
+              onClick={() => onDraft(`${draft.trim()} ${shadeLine}`.trim())}
               className="mt-2 rounded-lg border border-line px-3 py-1.5 text-sm font-medium transition hover:border-accent"
             >
               {t("addShade", { shade: trueShade })}

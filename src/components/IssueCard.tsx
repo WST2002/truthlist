@@ -2,10 +2,10 @@
 
 import type { Key } from "@/lib/i18n";
 import { issueText } from "@/lib/issue-text";
-import type { Issue, IssueStatus } from "@/lib/report";
+import type { Decision, Issue, IssueStatus } from "@/lib/report";
 import { useLang } from "./LangContext";
 
-export type Decision = "accept" | "edit" | "keep";
+export type { Decision };
 
 const BADGE: Record<IssueStatus, { label: Key; className: string }> = {
   mismatch: { label: "badgeMismatch", className: "bg-warn text-white" },
@@ -16,6 +16,7 @@ const BADGE: Record<IssueStatus, { label: Key; className: string }> = {
 };
 
 const DECISION_TEXT: Record<Decision, Key> = { accept: "decidedAccept", edit: "decidedEdit", keep: "decidedKeep" };
+const DECISION_LABEL: Record<Decision, Key> = { accept: "decideFix", edit: "decideEditBtn", keep: "decideKeepBtn" };
 
 export function IssueCard({ issue, decision, onDecide }: { issue: Issue; decision?: Decision; onDecide: (d: Decision) => void }) {
   const { lang, t } = useLang();
@@ -53,11 +54,18 @@ export function IssueCard({ issue, decision, onDecide }: { issue: Issue; decisio
             <button
               key={d}
               type="button"
-              onClick={() => onDecide(d)}
+              onClick={() => {
+                onDecide(d);
+                if (d === "edit") {
+                  const box = document.getElementById("draft");
+                  box?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  box?.focus({ preventScroll: true });
+                }
+              }}
               aria-pressed={decision === d}
-              className={`rounded-lg border px-3 py-1.5 text-sm font-medium capitalize transition ${decision === d ? "border-accent bg-accent text-white" : "border-line hover:border-accent"}`}
+              className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${decision === d ? "border-accent bg-accent text-white" : "border-line hover:border-accent"}`}
             >
-              {d}
+              {t(DECISION_LABEL[d])}
             </button>
           ))}
           {decision && <span className="text-xs text-muted">{t(DECISION_TEXT[decision])}</span>}
