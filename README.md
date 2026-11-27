@@ -28,7 +28,10 @@ Then the messages arrive: *"rang photo jaisa nahi"*, *"bahut tight hai"*. Parcel
 8. Got a voice note? Record it in the browser or upload the WhatsApp voice note. TruthList listens, tells you what the customer said and which listing words it points to, suggests a fix and a reply (WhatsApp or read aloud).
 
 **On Telegram and WhatsApp**
-9. Sellers forward a customer's voice note or message to the TruthList bot. It replies with what the customer said, the issue, the listing line it most likely points to and a fix. On Telegram (@TruthListCheck_Bot) the current listing is kept in the chat's pinned message (`/listing your caption`), so the bot needs no database. A WhatsApp Cloud API webhook does the same on WhatsApp.
+9. Sellers forward a customer's voice note or message to the TruthList bot. It replies with what the customer said, the issue, the listing line it most likely points to and a fix. On Telegram (@TruthListCheck_Bot) the current listing is kept in the chat's pinned message (`/listing your caption`), so the bot needs no database. Each answer with a fix has an *Apply this fix to my listing* button: TruthList rewrites the pinned listing with only that fix and shows before and after. A WhatsApp Cloud API webhook does the same on WhatsApp.
+
+**What could this save you?**
+10. A small calculator turns the seller's own orders, return rate and cost per return (about Rs 561 per returned COD order, Razorpay) into a monthly estimate, clearly labelled as a worked example.
 
 ## Why two checks
 
