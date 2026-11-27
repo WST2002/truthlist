@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { whatsappLink, type RecheckItem } from "@/lib/report";
+import type { PreparedImage } from "@/lib/image-client";
 import { WhatsAppIcon } from "./ComplaintsPanel";
+import { InstaKit } from "./InstaKit";
 import { useLang } from "./LangContext";
 
 export function ListingCard({
@@ -10,6 +12,8 @@ export function ListingCard({
   draft,
   onDraft,
   trueShade,
+  shadeHex,
+  realPhoto,
   finalText,
   recheck,
   ready,
@@ -19,6 +23,8 @@ export function ListingCard({
   draft: string;
   onDraft: (text: string) => void;
   trueShade: string | null;
+  shadeHex: string | null;
+  realPhoto: PreparedImage;
   finalText: string | null;
   recheck: RecheckItem[];
   ready: boolean;
@@ -111,6 +117,7 @@ export function ListingCard({
               <WhatsAppIcon /> {t("shareWhatsApp")}
             </a>
           </div>
+          <InstaKit text={finalText} photo={realPhoto} shade={trueShade && shadeHex ? { name: trueShade, hex: shadeHex } : null} />
         </div>
       )}
     </section>

@@ -25,6 +25,9 @@ test("a seller checks the shirt dress sample, decides every item, approves and r
   await expect(done).toContainText("Every flagged claim is fixed");
   await expect(page.getByRole("button", { name: "Copy for Instagram / WhatsApp" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Share on WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/\?text=Grey-green/);
+  await page.getByRole("button", { name: "Make post image" }).click();
+  await expect(page.getByAltText(/Square Instagram post/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Download post image" })).toHaveAttribute("download", "truthlist-post.png");
 
   await page.getByRole("button", { name: "Group the messages" }).click();
   await expect(page.getByText("15 messages in 5 groups")).toBeVisible();

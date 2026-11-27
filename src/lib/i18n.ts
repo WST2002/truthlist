@@ -1,6 +1,16 @@
 export type Lang = "en" | "hi";
 
 const en = {
+  instaTitle: "Ready for Instagram",
+  instaText: "A caption built only from your approved text, and a square post with your real photo first.",
+  instaCaptionBtn: "Write Instagram caption",
+  instaWriting: "Writing the caption…",
+  instaCopy: "Copy caption",
+  postCardBtn: "Make post image",
+  postCardAlt: "Square Instagram post with the real product photo and the approved text",
+  postDownload: "Download post image",
+  postBadge: "Real photo",
+  postFooter: "Real product photo · listing checked with TruthList",
   replyOneTitle: "Reply to this customer",
   voiceTitle: "Got a voice note from a customer?",
   voiceText: "Record it here or upload the WhatsApp voice note. TruthList listens, tells you which listing line it points to, and writes a reply.",
@@ -137,6 +147,16 @@ const en = {
 export type Key = keyof typeof en;
 
 const hi: Record<Key, string> = {
+  instaTitle: "Instagram ke liye taiyaar",
+  instaText: "Sirf aapke approve kiye text se caption, aur asli photo ke saath square post.",
+  instaCaptionBtn: "Instagram caption likho",
+  instaWriting: "Caption likh rahe hain…",
+  instaCopy: "Caption copy karo",
+  postCardBtn: "Post image banao",
+  postCardAlt: "Asli product photo aur approve kiye text ke saath square Instagram post",
+  postDownload: "Post image download karo",
+  postBadge: "Asli photo",
+  postFooter: "Asli product photo · listing TruthList se check ki gayi",
   replyOneTitle: "Is customer ko jawab",
   voiceTitle: "Customer ka voice note aaya hai?",
   voiceText: "Yahan record karo ya WhatsApp ka voice note upload karo. TruthList sunkar batata hai wo listing ki kaun si line ki baat hai, aur jawab likh deta hai.",

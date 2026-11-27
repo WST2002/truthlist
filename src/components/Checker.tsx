@@ -269,6 +269,8 @@ export function Checker() {
             draft={draft}
             onDraft={setDraftOverride}
             trueShade={trueShade}
+            shadeHex={report.colour?.flagged ? report.colour.real[0]?.hex ?? null : null}
+            realPhoto={real}
             finalText={finalText}
             recheck={finalText === null ? [] : recheckListing(finalText, report.issues)}
             ready={decided}
