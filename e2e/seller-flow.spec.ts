@@ -9,7 +9,7 @@ test("a seller checks the shirt dress sample, decides every item, approves and r
   await expect(page.getByAltText("Fabric in the real photo")).toBeVisible();
   await expect(page.getByText(/"Pure cotton" has no proof yet/)).toBeVisible();
   await expect(page.getByText(/looks grey-green; the AI image shows it as dusty blue/)).toBeVisible();
-  await expect(page.getByText(/saved result of a real check (sample)/)).toBeVisible();
+  await expect(page.getByText(/saved result of a real check \(sample\)/)).toBeVisible();
   await expect(page.getByLabel("After (you can edit)")).toHaveValue(/^Grey-green shirt dress/);
 
   const approve = page.getByRole("button", { name: "Approve listing" });
