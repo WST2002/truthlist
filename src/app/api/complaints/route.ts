@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { groupComplaints } from "@/lib/complaints";
 
-export const maxDuration = 120;
+export const maxDuration = 240;
 
 const body = z.object({
   listing: z.string().trim().min(3).max(2000),

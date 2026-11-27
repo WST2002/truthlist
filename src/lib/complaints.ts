@@ -1,6 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
-import { MODEL_CHAIN } from "./gemini";
+import { DEFAULT_TIMEOUT_MS, MODEL_CHAIN, MODEL_TIMEOUT_MS } from "./gemini";
 
 export const complaintGroupSchema = z.object({
   issue: z.string().describe("Short English label, e.g. 'Tight fit'"),
@@ -48,7 +48,7 @@ export async function groupComplaints(listing: string, messages: string[], model
       const response = await gen.models.generateContent({
         model,
         contents: buildComplaintsPrompt(lines, messages),
-        config: { responseMimeType: "application/json", responseJsonSchema: z.toJSONSchema(complaintsResultSchema), temperature: 0.2 },
+        config: { responseMimeType: "application/json", responseJsonSchema: z.toJSONSchema(complaintsResultSchema), temperature: 0.2, abortSignal: AbortSignal.timeout(MODEL_TIMEOUT_MS[model] ?? DEFAULT_TIMEOUT_MS) },
       });
       return { result: complaintsResultSchema.parse(JSON.parse(response.text ?? "")), lines, model };
     } catch (err) {

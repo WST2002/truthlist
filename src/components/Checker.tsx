@@ -165,7 +165,7 @@ export function Checker() {
       </section>
 
       {busy && !report && (
-        <p className="animate-pulse text-center text-muted" aria-live="polite">Comparing the real photo with the AI image and reading the caption…</p>
+        <p className="animate-pulse text-center text-muted" aria-live="polite">Comparing the real photo with the AI image and reading the caption. A close look can take up to a minute.</p>
       )}
 
       {report && real && ai && (

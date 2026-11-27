@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { runCheck } from "@/lib/gemini";
 
-export const maxDuration = 120;
+export const maxDuration = 240;
 
 const image = z.object({
   mimeType: z.enum(["image/jpeg", "image/png", "image/webp"]),
