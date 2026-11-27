@@ -89,6 +89,7 @@ export class Telegram {
     return this.call<{ message_id: number }>("sendMessage", {
       chat_id: chatId,
       text,
+      link_preview_options: { is_disabled: true },
       ...(replyTo ? { reply_parameters: { message_id: replyTo } } : {}),
     });
   }
