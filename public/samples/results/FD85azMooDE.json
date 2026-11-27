@@ -1,0 +1,53 @@
+{
+  "result": {
+    "real_description": "Muted blue long-sleeved shirt dress or tunic featuring a small mandarin/band collar, button-up front placket, defined waist seam, and an asymmetrical high-low flared hem. The back of the garment and the interior construction are hidden.",
+    "ai_description": "Muted blue long-sleeved shirt dress with a band collar, front button closure, fitted waistline seam, and an asymmetrical high-low hem, matching the cutout from the real photo.",
+    "product_box_real": [
+      255,
+      227,
+      968,
+      796
+    ],
+    "product_box_ai": [
+      214,
+      308,
+      752,
+      703
+    ],
+    "findings": [],
+    "claims": [
+      {
+        "text": "Pure cotton",
+        "type": "needs_proof",
+        "status": "claim_without_evidence",
+        "reason": "No fabric specifications or composition tags were provided by the seller."
+      },
+      {
+        "text": "shirt dress with a band collar and a high-low hem",
+        "type": "visible",
+        "status": "supported",
+        "reason": "Visible in the photo as a button-down shirt dress with a stand collar and high-low hemline."
+      },
+      {
+        "text": "True to size",
+        "type": "needs_proof",
+        "status": "claim_without_evidence",
+        "reason": "No sizing chart or measurement specifications were provided."
+      },
+      {
+        "text": "perfect for summer",
+        "type": "needs_proof",
+        "status": "claim_without_evidence",
+        "reason": "Fabric breathability and weight cannot be confirmed from photos alone."
+      }
+    ],
+    "missing": [
+      "Fabric composition details",
+      "Garment measurements and sizing chart",
+      "Washing and care instructions"
+    ],
+    "corrected_text": "Blue shirt dress with a band collar, front buttons, long sleeves, and a high-low hem.",
+    "verdict": "matches"
+  },
+  "model": "gemini-3.8-flash"
+}

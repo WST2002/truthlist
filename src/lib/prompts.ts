@@ -26,7 +26,8 @@ Caption: """${caption}"""
 Facts the seller gave (fabric, size chart, care): """${facts}"""
 Split the caption into claims. type "visible" = colour, print, sleeves, neckline, length, shape;
 "needs_proof" = fabric, fit or size, origin, care, quality words.
-Visible claims: check against Image 1 (the real photo): supported, contradicted, or cannot_tell.
+Visible claims: check against Image 1 (the real photo) only: supported, contradicted, or cannot_tell.
+A claim about a part that is cropped out or hidden in Image 1 is cannot_tell, even if Image 2 shows it.
 needs_proof claims: "supported" only if the seller facts say so, otherwise "claim_without_evidence" (never call it false).
 List missing details a buyer needs (for example size chart, fabric, care, exact colour name).
 Write corrected_text: the listing rewritten using ONLY details visible in Image 1 and the seller facts,

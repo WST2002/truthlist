@@ -1,0 +1,62 @@
+{
+  "result": {
+    "real_description": "Navy blue flared kurti with coral, light blue, and yellow-gold paisley and floral motifs. Features a mandarin collar, buttoned front placket with border trim, 3/4 sleeves, and a gathered pleated waist. The lower hemline and bottom portion of the skirt are cropped off.",
+    "ai_description": "Navy blue flared kurti with paisley and ethnic floral patterns, mandarin collar, button placket, and 3/4 sleeves. The lower skirt extends down to a completed hemline showing horizontal border bands above the mannequin's knees/calves.",
+    "product_box_real": [
+      97,
+      182,
+      1000,
+      895
+    ],
+    "product_box_ai": [
+      129,
+      271,
+      901,
+      772
+    ],
+    "findings": [
+      {
+        "area": "part",
+        "status": "cannot_confirm",
+        "real_photo": "The lower portion of the skirt and hemline are cut off outside the frame.",
+        "ai_image": "The full skirt and finished bottom hem with border bands are shown.",
+        "buyer_impact": "Buyers cannot verify if the hem border design and length match the real garment.",
+        "confidence": "high"
+      }
+    ],
+    "claims": [
+      {
+        "text": "Navy paisley kurti",
+        "type": "visible",
+        "status": "supported",
+        "reason": "The garment clearly shows a navy blue base with paisley motifs."
+      },
+      {
+        "text": "with a contrast border at the hem",
+        "type": "visible",
+        "status": "cannot_tell",
+        "reason": "The hem is cropped out in the real photo, so the hem border cannot be verified."
+      },
+      {
+        "text": "Full length",
+        "type": "visible",
+        "status": "cannot_tell",
+        "reason": "The bottom of the dress is cropped out in the real photo, so total garment length cannot be determined."
+      },
+      {
+        "text": "soft rayon",
+        "type": "needs_proof",
+        "status": "claim_without_evidence",
+        "reason": "The seller confirms rayon fabric, but the claim 'soft' is an unverified subjective quality description."
+      }
+    ],
+    "missing": [
+      "Uncropped view of full length and hemline",
+      "Size chart and garment measurements",
+      "Wash and care instructions"
+    ],
+    "corrected_text": "Navy paisley kurti with mandarin collar, button placket, and pleated waist. Rayon fabric.",
+    "verdict": "review_needed"
+  },
+  "model": "gemini-3.8-flash"
+}

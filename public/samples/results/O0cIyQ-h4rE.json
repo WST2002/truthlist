@@ -1,0 +1,60 @@
+{
+  "result": {
+    "real_description": "A square cushion cover stuffed into a plump pillow, featuring a diamond grid pattern in deep violet-blue and white with traditional batik crackle marbling. A small blue fabric brand label is visible on the lower left seam. The back side and closure mechanism are not visible.",
+    "ai_description": "The same square batik diamond cushion displayed on a light wood platform, styled with an artificial chop or crease along the top center edge. The batik crackle pattern, deep violet-blue diamonds, and side label are faithfully preserved.",
+    "product_box_real": [
+      191,
+      115,
+      758,
+      514
+    ],
+    "product_box_ai": [
+      168,
+      283,
+      769,
+      728
+    ],
+    "findings": [],
+    "claims": [
+      {
+        "text": "Hand-dyed",
+        "type": "needs_proof",
+        "status": "claim_without_evidence",
+        "reason": "The seller facts do not confirm whether the item is hand-dyed."
+      },
+      {
+        "text": "batik cushion cover",
+        "type": "visible",
+        "status": "supported",
+        "reason": "The visible wax-resist crackle pattern is characteristic of batik on a cushion."
+      },
+      {
+        "text": "violet diamonds",
+        "type": "visible",
+        "status": "supported",
+        "reason": "The pattern clearly consists of violet and white geometric diamonds."
+      },
+      {
+        "text": "16 x 16 inch",
+        "type": "needs_proof",
+        "status": "supported",
+        "reason": "Matches the size provided in the seller facts."
+      },
+      {
+        "text": "100% cotton",
+        "type": "needs_proof",
+        "status": "claim_without_evidence",
+        "reason": "The seller facts do not provide the fabric composition."
+      }
+    ],
+    "missing": [
+      "Fabric material verification",
+      "Care and washing instructions",
+      "Closure type (e.g., hidden zipper or envelope back)",
+      "Whether the insert is included or cover only"
+    ],
+    "corrected_text": "Batik cushion cover with violet diamonds. Size: 16 x 16 inch.",
+    "verdict": "matches"
+  },
+  "model": "gemini-3.7-flash"
+}

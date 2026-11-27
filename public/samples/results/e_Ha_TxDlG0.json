@@ -1,0 +1,54 @@
+{
+  "result": {
+    "real_description": "Bright yellow tiered kurti/midi dress featuring an ornate rounded embroidered yoke in shades of green, red, and orange with tie-up neck cords, three-quarter bell sleeves, faint tonal yellow floral print all over, and a tiered flared skirt with visible creases. The back of the garment is hidden.",
+    "ai_description": "Bright yellow tiered kurti/midi dress on a black mannequin isolated against an off-white studio backdrop, featuring identical embroidery on the yoke, tie cords, three-quarter bell sleeves, tonal floral print, and tiered skirt construction with matching folds and creases. The back of the garment remains hidden.",
+    "product_box_real": [
+      72,
+      230,
+      924,
+      880
+    ],
+    "product_box_ai": [
+      121,
+      272,
+      853,
+      818
+    ],
+    "findings": [],
+    "claims": [
+      {
+        "text": "Yellow",
+        "type": "visible",
+        "status": "supported",
+        "reason": "The garment is distinctly yellow in the real photo."
+      },
+      {
+        "text": "tiered kurti",
+        "type": "visible",
+        "status": "supported",
+        "reason": "The garment clearly features tiered panels throughout the skirt section."
+      },
+      {
+        "text": "with an embroidered yoke",
+        "type": "visible",
+        "status": "supported",
+        "reason": "A multi-colored embroidered round yoke is clearly visible around the neckline."
+      },
+      {
+        "text": "short sleeves",
+        "type": "visible",
+        "status": "contradicted",
+        "reason": "The garment has flared three-quarter length bell sleeves extending well past the elbow, not short sleeves."
+      }
+    ],
+    "missing": [
+      "Fabric material",
+      "Garment length measurements",
+      "Size chart",
+      "Washing and care instructions"
+    ],
+    "corrected_text": "Yellow tiered kurti with an embroidered yoke and three-quarter bell sleeves.",
+    "verdict": "review_needed"
+  },
+  "model": "gemini-3.7-flash"
+}
