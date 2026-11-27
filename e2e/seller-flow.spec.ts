@@ -103,3 +103,11 @@ test("a customer's voice note is linked to the listing line with a reply to send
   await expect(voice.getByRole("link", { name: "Reply on WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/\?text=/);
   await expect(voice.getByRole("button", { name: /Listen to the reply/ })).toBeVisible();
 });
+
+test("the savings example uses the seller's own numbers", async ({ page }) => {
+  await page.goto("/");
+  const calc = page.getByRole("region", { name: "What could this save you?" });
+  await expect(calc).toContainText("you save about ₹1,683 a month");
+  await calc.getByLabel("Orders").fill("300");
+  await expect(calc).toContainText("you save about ₹5,049 a month");
+});

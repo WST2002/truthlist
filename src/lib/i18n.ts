@@ -1,6 +1,15 @@
 export type Lang = "en" | "hi";
 
 const en = {
+  impactTitle: "What could this save you?",
+  impactText: "Put in your own numbers. Each return of a COD order costs about ₹561 (Razorpay, Oct 2026).",
+  impactOrders: "Orders",
+  impactPerMonth: "a month",
+  impactReturnRate: "Return rate",
+  impactPrevented: "Returns a truer listing prevents",
+  impactCost: "Cost per return",
+  impactResult: "About {returns} returns a month. If true listings prevent {prevented} of them, you save about {month} a month ({year} a year).",
+  impactNote: "A worked example with your own assumptions, not a measured result. Fashion return rates in India are 25–35% (Razorpay).",
   instaTitle: "Ready for Instagram",
   instaText: "A caption built only from your approved text, and a square post with your real photo first.",
   instaCaptionBtn: "Write Instagram caption",
@@ -147,6 +156,15 @@ const en = {
 export type Key = keyof typeof en;
 
 const hi: Record<Key, string> = {
+  impactTitle: "Isse aapke kitne paise bachenge?",
+  impactText: "Apne numbers daalo. COD order ka ek return lagbhag ₹561 ka padta hai (Razorpay, Oct 2026).",
+  impactOrders: "Orders",
+  impactPerMonth: "mahine me",
+  impactReturnRate: "Return rate",
+  impactPrevented: "Sahi listing se bache returns",
+  impactCost: "Ek return ka kharcha",
+  impactResult: "Mahine me lagbhag {returns} returns. Agar sahi listing se {prevented} bach jaayein, to mahine me lagbhag {month} bachenge (saal me {year}).",
+  impactNote: "Ye aapke apne assumptions ke saath ek udaharan hai, naapa hua result nahi. India me fashion return rate 25–35% hai (Razorpay).",
   instaTitle: "Instagram ke liye taiyaar",
   instaText: "Sirf aapke approve kiye text se caption, aur asli photo ke saath square post.",
   instaCaptionBtn: "Instagram caption likho",

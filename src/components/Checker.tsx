@@ -8,6 +8,7 @@ import { cropBox, prepareFromUrl, prepareImage, thumbnail, type PreparedImage } 
 import { buildIssues, draftFromDecisions, overallVerdict, recheckListing, type Issue } from "@/lib/report";
 import { SAMPLES, sampleImage } from "@/lib/samples";
 import { ComplaintsPanel } from "./ComplaintsPanel";
+import { ImpactCalc } from "./ImpactCalc";
 import { IssueCard, type Decision } from "./IssueCard";
 import { ListingCard } from "./ListingCard";
 import { useLang } from "./LangContext";
@@ -291,6 +292,7 @@ export function Checker() {
           <VoiceNote key={`voice-${sampleId ?? "own"}`} listing={caption} sampleId={SAMPLES.find((x) => x.id === sampleId)?.complaints ? sampleId : undefined} />
         </section>
       )}
+      <ImpactCalc />
       <RecentChecks entries={history} onClear={() => saveHistory([])} />
     </div>
   );
