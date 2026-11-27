@@ -101,3 +101,21 @@ export function withTrueShade(text: string, trueShade: string): string {
   const word = m.index === 0 ? trueShade[0].toUpperCase() + trueShade.slice(1) : trueShade;
   return text.slice(0, m.index) + word + text.slice(m.index + m[0].length);
 }
+
+export type Decision = "accept" | "edit" | "keep";
+
+/**
+ * The listing text that follows the seller's decisions: fixes use the corrected text,
+ * a kept shade keeps the original colour word, and kept claims stay in the text.
+ */
+export function draftFromDecisions(corrected: string, trueShade: string | null, issues: Issue[], decisions: Record<string, Decision>): string {
+  const shade = issues.find((i) => i.source === "colour");
+  let text = trueShade && !(shade && decisions[shade.id] === "keep") ? withTrueShade(corrected, trueShade) : corrected;
+  for (const i of issues) {
+    if (!i.claimText || decisions[i.id] !== "keep") continue;
+    if (` ${norm(text)} `.includes(` ${norm(i.claimText)} `)) continue;
+    const claim = i.claimText.trim().replace(/[.\s]+$/, "");
+    text = `${text.trim().replace(/[.\s]*$/, ".")} ${claim[0].toUpperCase()}${claim.slice(1)}.`;
+  }
+  return text;
+}

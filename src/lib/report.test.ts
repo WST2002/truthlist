@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { CheckResult } from "./check-schema";
 import type { ColourCheck } from "./colour";
-import { buildIssues, overallVerdict, recheckListing, withTrueShade } from "./report";
+import { buildIssues, draftFromDecisions, overallVerdict, recheckListing, withTrueShade } from "./report";
 
 const base: CheckResult = {
   real_description: "", ai_description: "",
@@ -92,5 +92,32 @@ describe("withTrueShade", () => {
 
   it("leaves text without a colour word alone", () => {
     expect(withTrueShade("Shirt dress with a band collar.", "grey-green")).toBe("Shirt dress with a band collar.");
+  });
+});
+
+describe("draftFromDecisions", () => {
+  const issues = buildIssues({
+    ...base,
+    claims: [
+      { text: "Pure cotton", type: "needs_proof", status: "claim_without_evidence", reason: "" },
+      { text: "true to size", type: "needs_proof", status: "claim_without_evidence", reason: "" },
+    ],
+  }, colour(16));
+  const shadeId = issues.find((i) => i.source === "colour")!.id;
+  const ids = issues.filter((i) => i.claimText).map((i) => i.id);
+
+  it("uses the corrected text with the true shade when every point is fixed", () => {
+    const d = { [shadeId]: "accept", [ids[0]]: "accept", [ids[1]]: "accept" } as const;
+    expect(draftFromDecisions("Blue shirt dress with a band collar.", "grey-green", issues, d)).toBe("Grey-green shirt dress with a band collar.");
+  });
+
+  it("keeps the claims and the original colour the seller chose to keep", () => {
+    const d = { [shadeId]: "keep", [ids[0]]: "keep", [ids[1]]: "accept" } as const;
+    expect(draftFromDecisions("Blue shirt dress with a band collar", "grey-green", issues, d)).toBe("Blue shirt dress with a band collar. Pure cotton.");
+  });
+
+  it("does not add a kept claim twice", () => {
+    const d = { [ids[1]]: "keep" } as const;
+    expect(draftFromDecisions("Dress. True to size.", null, issues, d)).toBe("Dress. True to size.");
   });
 });
