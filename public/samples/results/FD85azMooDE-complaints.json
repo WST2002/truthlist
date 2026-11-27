@@ -1,0 +1,76 @@
+{
+  "result": {
+    "groups": [
+      {
+        "issue": "Runs small",
+        "category": "fit",
+        "count": 5,
+        "message_ids": [
+          1,
+          2,
+          6,
+          7,
+          11
+        ],
+        "quote": "true to size likha tha par chhota hai",
+        "linked_line": 2,
+        "suggested_fix": "Update line 2 to state that the dress runs small and recommend ordering one size up."
+      },
+      {
+        "issue": "Color mismatch with photos",
+        "category": "colour",
+        "count": 4,
+        "message_ids": [
+          3,
+          4,
+          8,
+          14
+        ],
+        "quote": "photo me blue tha, ye toh greyish green hai",
+        "linked_line": null,
+        "suggested_fix": "Update listing photos with accurate lighting and add exact color shade details in the description."
+      },
+      {
+        "issue": "Fabric feel and breathability",
+        "category": "fabric",
+        "count": 2,
+        "message_ids": [
+          5,
+          13
+        ],
+        "quote": "Kapda cotton nahi lagta, thoda synthetic feel hai",
+        "linked_line": 1,
+        "suggested_fix": "Verify fabric composition and clarify the exact cotton blend or weave details in line 1."
+      },
+      {
+        "issue": "Delivery and courier issues",
+        "category": "delivery",
+        "count": 2,
+        "message_ids": [
+          9,
+          12
+        ],
+        "quote": "parcel 6 din late aaya",
+        "linked_line": null,
+        "suggested_fix": ""
+      },
+      {
+        "issue": "Positive product feedback",
+        "category": "praise",
+        "count": 2,
+        "message_ids": [
+          10,
+          15
+        ],
+        "quote": "Loved the high-low hem!",
+        "linked_line": null,
+        "suggested_fix": ""
+      }
+    ]
+  },
+  "lines": [
+    "Pure cotton shirt dress with a band collar and a high-low hem.",
+    "True to size, perfect for summer."
+  ],
+  "model": "gemini-3.8-flash"
+}

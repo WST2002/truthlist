@@ -6,6 +6,7 @@ import { compareColour, type Box, type ColourCheck } from "@/lib/colour";
 import { prepareFromUrl, prepareImage, type PreparedImage } from "@/lib/image-client";
 import { buildIssues, overallVerdict, type Issue } from "@/lib/report";
 import { SAMPLES, sampleImage } from "@/lib/samples";
+import { ComplaintsPanel } from "./ComplaintsPanel";
 import { IssueCard, type Decision } from "./IssueCard";
 import { ListingCard } from "./ListingCard";
 
@@ -202,6 +203,13 @@ export function Checker() {
             finalText={finalText}
             ready={decided}
             onApprove={setFinalText}
+          />
+
+          <ComplaintsPanel
+            key={sampleId ?? "own"}
+            listing={caption}
+            sampleId={sampleId}
+            sampleMessages={SAMPLES.find((x) => x.id === sampleId)?.complaints}
           />
         </section>
       )}
