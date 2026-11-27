@@ -8,6 +8,8 @@ test("a seller checks the shirt dress sample, decides every item, approves and r
   await expect(page.getByText("Shade looks different")).toBeVisible();
   await expect(page.getByAltText("Fabric in the real photo")).toBeVisible();
   await expect(page.getByText(/"Pure cotton" has no proof yet/)).toBeVisible();
+  await expect(page.getByText(/looks grey-green; the AI image shows it as dusty blue/)).toBeVisible();
+  await expect(page.getByLabel("After (you can edit)")).toHaveValue(/^Grey-green shirt dress/);
 
   const approve = page.getByRole("button", { name: "Approve listing" });
   await expect(approve).toBeDisabled();
@@ -16,11 +18,28 @@ test("a seller checks the shirt dress sample, decides every item, approves and r
   for (let i = 0; i < n; i++) await groups.nth(i).getByRole("button", { name: "accept" }).click();
   await expect(approve).toBeEnabled();
   await approve.click();
-  await expect(page.getByRole("status")).toContainText("Approved by you");
+  const done = page.getByRole("status");
+  await expect(done).toContainText("Approved by you");
+  await expect(done).toContainText('"Pure cotton" is no longer in your listing');
+  await expect(done).toContainText("Every flagged claim is fixed");
+  await expect(page.getByRole("button", { name: "Copy for Instagram / WhatsApp" })).toBeVisible();
 
   await page.getByRole("button", { name: "Group the messages" }).click();
   await expect(page.getByText("15 messages in 5 groups")).toBeVisible();
   await expect(page.getByText("Likely linked to your line:").first()).toBeVisible();
+});
+
+test("keeping an unproven claim is reported honestly after approval", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Shirt dress/ }).click();
+  const groups = page.getByRole("group", { name: /Decision for/ });
+  await expect(groups.first()).toBeVisible();
+  const n = await groups.count();
+  for (let i = 0; i < n; i++) await groups.nth(i).getByRole("button", { name: "keep" }).click();
+  await page.getByLabel("After (you can edit)").fill("Grey-green shirt dress. True to size.");
+  await page.getByRole("button", { name: "Approve listing" }).click();
+  await expect(page.getByRole("status")).toContainText('"True to size" is still in your listing without proof');
+  await expect(page.getByRole("status")).toContainText("1 flagged claim kept by your choice");
 });
 
 test("the tiered kurti sample shows no shade change", async ({ page }) => {

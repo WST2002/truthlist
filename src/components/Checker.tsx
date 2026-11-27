@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import type { CheckResult } from "@/lib/check-schema";
-import { compareColour, type Box, type ColourCheck } from "@/lib/colour";
+import { compareColour, shadeName, type Box, type ColourCheck } from "@/lib/colour";
 import { cropBox, prepareFromUrl, prepareImage, type PreparedImage } from "@/lib/image-client";
-import { buildIssues, overallVerdict, type Issue } from "@/lib/report";
+import { buildIssues, overallVerdict, recheckListing, withTrueShade, type Issue } from "@/lib/report";
 import { SAMPLES, sampleImage } from "@/lib/samples";
 import { ComplaintsPanel } from "./ComplaintsPanel";
 import { IssueCard, type Decision } from "./IssueCard";
@@ -111,6 +111,8 @@ export function Checker() {
   }
 
   const verdict = report ? overallVerdict(report.issues) : null;
+  const trueShade = report?.colour?.flagged && report.colour.real[0] ? shadeName(report.colour.real[0].hex) : null;
+  const suggested = report ? (trueShade ? withTrueShade(report.result.corrected_text, trueShade) : report.result.corrected_text) : "";
   const decided = report ? report.issues.filter((i) => i.status !== "missing").every((i) => decisions[i.id]) : false;
 
   return (
@@ -202,10 +204,12 @@ export function Checker() {
           </ol>
 
           <ListingCard
-            key={report.result.corrected_text}
+            key={suggested}
             before={caption}
-            suggested={report.result.corrected_text}
+            suggested={suggested}
+            trueShade={trueShade}
             finalText={finalText}
+            recheck={finalText === null ? [] : recheckListing(finalText, report.issues)}
             ready={decided}
             onApprove={setFinalText}
           />
