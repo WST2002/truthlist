@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CheckResult } from "@/lib/check-schema";
 import { compareColour, shadeName, type Box, type ColourCheck } from "@/lib/colour";
-import { cropBox, prepareFromUrl, prepareImage, type PreparedImage } from "@/lib/image-client";
+import { newEntryId, parseHistory, readHistoryRaw, saveHistory, subscribeHistory, titleFromCaption, upsertEntry, type HistoryEntry } from "@/lib/history";
+import { cropBox, prepareFromUrl, prepareImage, thumbnail, type PreparedImage } from "@/lib/image-client";
 import { buildIssues, overallVerdict, recheckListing, withTrueShade, type Issue } from "@/lib/report";
 import { SAMPLES, sampleImage } from "@/lib/samples";
 import { ComplaintsPanel } from "./ComplaintsPanel";
 import { IssueCard, type Decision } from "./IssueCard";
 import { ListingCard } from "./ListingCard";
+import { RecentChecks } from "./RecentChecks";
 
-type Report = { result: CheckResult; colour: ColourCheck | null; issues: Issue[]; model: string; cached: boolean };
+type Report = { id: string; result: CheckResult; colour: ColourCheck | null; issues: Issue[]; model: string; cached: boolean };
 
 async function fetchCheck(real: PreparedImage, ai: PreparedImage, caption: string, sellerFacts: string, sampleId?: string) {
   if (sampleId) {
@@ -44,6 +46,12 @@ export function Checker() {
   const [decisions, setDecisions] = useState<Record<string, Decision>>({});
   const [finalText, setFinalText] = useState<string | null>(null);
   const [elapsed, setElapsed] = useState(0);
+  const historyRaw = useSyncExternalStore(subscribeHistory, readHistoryRaw, () => null);
+  const history = useMemo(() => parseHistory(historyRaw), [historyRaw]);
+
+  function remember(entry: HistoryEntry) {
+    saveHistory(upsertEntry(parseHistory(readHistoryRaw()), entry));
+  }
   const resultRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
 
@@ -109,7 +117,16 @@ export function Checker() {
         ? { ...i, crops: { real: cropBox(r, result.product_box_real as Box), ai: cropBox(a, result.product_box_ai as Box) } }
         : i,
     );
-    setReport({ result, colour, issues, model, cached });
+    const id = newEntryId();
+    setReport({ id, result, colour, issues, model, cached });
+    remember({
+      id,
+      at: new Date().toISOString(),
+      title: titleFromCaption(cap),
+      verdict: overallVerdict(issues),
+      toCheck: issues.filter((i) => i.status !== "missing").length,
+      thumb: thumbnail(a),
+    });
   }
 
   async function check() {
@@ -135,6 +152,7 @@ export function Checker() {
 
   return (
     <div className="space-y-8">
+      <RecentChecks entries={history} onClear={() => saveHistory([])} />
       <section aria-labelledby="samples" className="rounded-2xl border border-line bg-card p-5">
         <h2 id="samples" className="text-sm font-semibold uppercase tracking-wide text-muted">Try a sample listing</h2>
         <p className="mt-1 text-sm text-muted">Real product photos and the AI store images made from them. Samples open a saved result of a real check, so they load instantly; your own listing below is checked live.</p>
@@ -234,7 +252,11 @@ export function Checker() {
             finalText={finalText}
             recheck={finalText === null ? [] : recheckListing(finalText, report.issues)}
             ready={decided}
-            onApprove={setFinalText}
+            onApprove={(text) => {
+              setFinalText(text);
+              const entry = history.find((h) => h.id === report.id);
+              if (entry) remember({ ...entry, approvedText: text });
+            }}
           />
 
           <ComplaintsPanel

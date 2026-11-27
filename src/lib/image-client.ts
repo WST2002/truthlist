@@ -54,3 +54,17 @@ export function cropBox(img: PreparedImage, box: [number, number, number, number
   out.getContext("2d")!.drawImage(src, cx - side / 2, cy - side / 2, side, side, 0, 0, size, size);
   return out.toDataURL("image/jpeg", 0.85);
 }
+
+/** Small square preview (cover crop) for the recent-checks list. */
+export function thumbnail(img: PreparedImage, size = 96): string {
+  const src = document.createElement("canvas");
+  src.width = img.pixels.width;
+  src.height = img.pixels.height;
+  src.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(img.pixels.data), img.pixels.width, img.pixels.height), 0, 0);
+  const side = Math.min(img.pixels.width, img.pixels.height);
+  const out = document.createElement("canvas");
+  out.width = size;
+  out.height = size;
+  out.getContext("2d")!.drawImage(src, (img.pixels.width - side) / 2, 0, side, side, 0, 0, size, size);
+  return out.toDataURL("image/jpeg", 0.7);
+}

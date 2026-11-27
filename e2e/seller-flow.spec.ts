@@ -55,3 +55,20 @@ test("checking without photos asks for them", async ({ page }) => {
   await page.getByRole("button", { name: "Check this listing" }).click();
   await expect(page.getByText(/Add the real photo, the AI image and the listing caption/)).toBeVisible();
 });
+
+test("a checked and approved listing shows up in recent checks after a reload", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Shirt dress/ }).click();
+  const groups = page.getByRole("group", { name: /Decision for/ });
+  await expect(groups.first()).toBeVisible();
+  const n = await groups.count();
+  for (let i = 0; i < n; i++) await groups.nth(i).getByRole("button", { name: "accept" }).click();
+  await page.getByRole("button", { name: "Approve listing" }).click();
+  await page.reload();
+  const recent = page.getByRole("region", { name: "Your recent checks" });
+  await expect(recent).toContainText("Pure cotton shirt dress");
+  await expect(recent).toContainText("approved");
+  await expect(recent.getByRole("button", { name: "Copy text" })).toBeVisible();
+  await recent.getByRole("button", { name: "Clear" }).click();
+  await expect(recent).toHaveCount(0);
+});
