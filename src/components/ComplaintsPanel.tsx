@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { ComplaintGroup } from "@/lib/complaints";
+import { whatsappLink } from "@/lib/report";
 import { useLang } from "./LangContext";
 
 type Grouped = { groups: ComplaintGroup[]; lines: string[]; cached: boolean };
@@ -73,6 +74,20 @@ export function ComplaintsPanel({ listing, sampleId, sampleMessages }: { listing
                 </div>
                 <p className="mt-1 text-sm italic text-ink/80">&ldquo;{g.quote}&rdquo;</p>
                 {line && <p className="mt-2 text-sm">{t("linkedLine")} <mark className="rounded bg-amber-100 px-1">{line}</mark></p>}
+                {g.customer_reply && (
+                  <div className="mt-3 rounded-lg border border-line bg-card p-3 text-sm">
+                    <p className="font-medium">{t("replyTitle")}</p>
+                    <p className="mt-1 rounded-lg bg-[#e7f9ee] p-2">{g.customer_reply}</p>
+                    <a
+                      href={whatsappLink(g.customer_reply)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-2 rounded-lg bg-[#1a7f43] px-3 py-1.5 font-semibold text-white transition hover:bg-[#156a37]"
+                    >
+                      <WhatsAppIcon /> {t("replyWhatsApp")}
+                    </a>
+                  </div>
+                )}
                 {listingIssue && (
                   <div className="mt-3 rounded-lg bg-card p-3 text-sm">
                     <p><span className="font-medium">{t("suggestedFix")}</span> {g.suggested_fix}</p>
@@ -92,5 +107,13 @@ export function ComplaintsPanel({ listing, sampleId, sampleMessages }: { listing
         </div>
       )}
     </section>
+  );
+}
+
+export function WhatsAppIcon() {
+  return (
+    <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z" />
+    </svg>
   );
 }

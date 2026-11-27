@@ -2,8 +2,8 @@
   "result": {
     "groups": [
       {
-        "issue": "Runs small",
-        "category": "fit",
+        "issue": "Small fit",
+        "category": "size",
         "count": 5,
         "message_ids": [
           1,
@@ -14,10 +14,11 @@
         ],
         "quote": "true to size likha tha par chhota hai",
         "linked_line": 2,
-        "suggested_fix": "Update line 2 to state that the dress runs small and recommend ordering one size up."
+        "suggested_fix": "Update line 2 to advise customers to size up as the dress runs small.",
+        "customer_reply": "Inconvenience ke liye sorry! Aap easily larger size ke sath isey exchange kar sakte hain."
       },
       {
-        "issue": "Color mismatch with photos",
+        "issue": "Colour mismatch",
         "category": "colour",
         "count": 4,
         "message_ids": [
@@ -28,10 +29,11 @@
         ],
         "quote": "photo me blue tha, ye toh greyish green hai",
         "linked_line": null,
-        "suggested_fix": "Update listing photos with accurate lighting and add exact color shade details in the description."
+        "suggested_fix": "Add unedited daylight photos to accurately reflect the dress shade.",
+        "customer_reply": "Shade me difference ke liye hum maafi chahte hain. Aap chaho toh policy ke according easy return ya refund request kar sakte hain."
       },
       {
-        "issue": "Fabric feel and breathability",
+        "issue": "Fabric feel",
         "category": "fabric",
         "count": 2,
         "message_ids": [
@@ -40,10 +42,11 @@
         ],
         "quote": "Kapda cotton nahi lagta, thoda synthetic feel hai",
         "linked_line": 1,
-        "suggested_fix": "Verify fabric composition and clarify the exact cotton blend or weave details in line 1."
+        "suggested_fix": "Clarify fabric composition and finish details in line 1.",
+        "customer_reply": "Fabric se dissatisfaction ke liye sorry! Aap humari shop policy ke according isey return karke refund le sakte hain."
       },
       {
-        "issue": "Delivery and courier issues",
+        "issue": "Delivery issues",
         "category": "delivery",
         "count": 2,
         "message_ids": [
@@ -52,10 +55,11 @@
         ],
         "quote": "parcel 6 din late aaya",
         "linked_line": null,
-        "suggested_fix": ""
+        "suggested_fix": "",
+        "customer_reply": "Delivery me hui pareshani ke liye maafi chahte hain. Hum courier partner ke sath is issue ko raise kar rahe hain."
       },
       {
-        "issue": "Positive product feedback",
+        "issue": "Product praise",
         "category": "praise",
         "count": 2,
         "message_ids": [
@@ -64,7 +68,8 @@
         ],
         "quote": "Loved the high-low hem!",
         "linked_line": null,
-        "suggested_fix": ""
+        "suggested_fix": "",
+        "customer_reply": "Thank you so much! Humey bahut khushi hui ki aapko dress design pasand aaya."
       }
     ]
   },
@@ -72,5 +77,5 @@
     "Pure cotton shirt dress with a band collar and a high-low hem.",
     "True to size, perfect for summer."
   ],
-  "model": "gemini-3.8-flash"
+  "model": "gemini-3.6-flash"
 }

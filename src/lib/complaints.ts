@@ -9,6 +9,7 @@ export const complaintGroupSchema = z.object({
   quote: z.string().describe("One short original customer quote, unchanged"),
   linked_line: z.number().int().min(1).nullable().describe("Number of the listing line it most likely points to, or null"),
   suggested_fix: z.string().describe("A listing change the seller can approve; empty for delivery or praise"),
+  customer_reply: z.string().describe("Short, warm reply the seller can send to these customers, in the same language they wrote in"),
 });
 
 export const complaintsResultSchema = z.object({ groups: z.array(complaintGroupSchema) });
@@ -33,6 +34,10 @@ category, count, the message numbers, one short original quote (unchanged), the 
 points to (or null), and a suggested listing fix the seller can approve.
 Say "likely linked", never "caused by". Delivery or courier problems and praise are not listing problems:
 give them linked_line null and an empty suggested_fix. Every message belongs to exactly one group.
+Also write customer_reply: a short, warm reply (max 2 sentences) the seller can send to these customers, in the same
+language and script they used (Hinglish in Roman letters if they wrote Hinglish). Apologise where it fits and offer
+a practical next step (exchange for the right size, real daylight photo, refund as per the shop policy). Never promise
+anything the listing does not say, and never blame the customer.
 Return JSON only, matching the schema.`;
 }
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { CheckResult } from "./check-schema";
 import type { ColourCheck } from "./colour";
-import { buildIssues, draftFromDecisions, overallVerdict, recheckListing, withTrueShade } from "./report";
+import { buildIssues, draftFromDecisions, overallVerdict, recheckListing, whatsappLink, withTrueShade } from "./report";
 
 const base: CheckResult = {
   real_description: "", ai_description: "",
@@ -119,5 +119,11 @@ describe("draftFromDecisions", () => {
   it("does not add a kept claim twice", () => {
     const d = { [ids[1]]: "keep" } as const;
     expect(draftFromDecisions("Dress. True to size.", null, issues, d)).toBe("Dress. True to size.");
+  });
+});
+
+describe("whatsappLink", () => {
+  it("encodes the text into a wa.me link", () => {
+    expect(whatsappLink("Sorry didi, exchange kar dete hain!")).toBe("https://wa.me/?text=Sorry%20didi%2C%20exchange%20kar%20dete%20hain!");
   });
 });

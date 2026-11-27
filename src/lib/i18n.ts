@@ -1,6 +1,9 @@
 export type Lang = "en" | "hi";
 
 const en = {
+  replyTitle: "Reply to these customers",
+  replyWhatsApp: "Reply on WhatsApp",
+  shareWhatsApp: "Share on WhatsApp",
   ctaSample: "See a sample check",
   ctaOwn: "Check my listing",
   sampleTap: "Tap a product to see its full check.",
@@ -120,6 +123,9 @@ const en = {
 export type Key = keyof typeof en;
 
 const hi: Record<Key, string> = {
+  replyTitle: "In customers ko jawab",
+  replyWhatsApp: "WhatsApp pe jawab do",
+  shareWhatsApp: "WhatsApp pe bhejo",
   ctaSample: "Sample check dekho",
   ctaOwn: "Apni listing check karo",
   sampleTap: "Kisi product pe tap karo, poora check dikhega.",

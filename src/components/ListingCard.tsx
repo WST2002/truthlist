@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { RecheckItem } from "@/lib/report";
+import { whatsappLink, type RecheckItem } from "@/lib/report";
+import { WhatsAppIcon } from "./ComplaintsPanel";
 import { useLang } from "./LangContext";
 
 export function ListingCard({
@@ -97,9 +98,19 @@ export function ListingCard({
               </p>
             </div>
           )}
-          <button type="button" onClick={copy} className="rounded-lg bg-accent px-4 py-2 font-semibold text-white transition hover:bg-accent-dark">
-            {copied ? t("copied") : t("copy")}
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={copy} className="rounded-lg bg-accent px-4 py-2 font-semibold text-white transition hover:bg-accent-dark">
+              {copied ? t("copied") : t("copy")}
+            </button>
+            <a
+              href={whatsappLink(finalText)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#1a7f43] px-4 py-2 font-semibold text-white transition hover:bg-[#156a37]"
+            >
+              <WhatsAppIcon /> {t("shareWhatsApp")}
+            </a>
+          </div>
         </div>
       )}
     </section>

@@ -102,6 +102,11 @@ export function withTrueShade(text: string, trueShade: string): string {
   return text.slice(0, m.index) + word + text.slice(m.index + m[0].length);
 }
 
+/** WhatsApp link that opens a chat picker with the text filled in. */
+export function whatsappLink(text: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
 export type Decision = "accept" | "edit" | "keep";
 
 /**
