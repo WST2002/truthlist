@@ -6,7 +6,8 @@ export type Pixels = { data: Uint8ClampedArray | Uint8Array; width: number; heig
 export type Cluster = { l: number; a: number; b: number; weight: number; hex: string };
 export type ColourCheck = { deltaE: number; real: Cluster[]; ai: Cluster[]; flagged: boolean };
 
-export const SHADE_FLAG_THRESHOLD = 12;
+// CIEDE2000 on product pixels. Calibrated on our test set: changed shades 9-16, unchanged 3-5 (with Gemini product boxes).
+export const SHADE_FLAG_THRESHOLD = 8;
 
 const toLab = converter("lab");
 const toRgb = converter("rgb");
