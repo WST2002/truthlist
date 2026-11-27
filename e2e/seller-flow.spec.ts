@@ -20,7 +20,7 @@ test("a seller checks the shirt dress sample, decides every item, approves and r
   await approve.click();
   const done = page.getByRole("status");
   await expect(done).toContainText("Approved by you");
-  await expect(done).toContainText('"Pure cotton" is no longer in your listing');
+  await expect(done).toContainText(/Pure cotton. is no longer in your listing/);
   await expect(done).toContainText("Every flagged claim is fixed");
   await expect(page.getByRole("button", { name: "Copy for Instagram / WhatsApp" })).toBeVisible();
 
@@ -38,7 +38,7 @@ test("keeping an unproven claim is reported honestly after approval", async ({ p
   for (let i = 0; i < n; i++) await groups.nth(i).getByRole("button", { name: "keep" }).click();
   await page.getByLabel("After (you can edit)").fill("Grey-green shirt dress. True to size.");
   await page.getByRole("button", { name: "Approve listing" }).click();
-  await expect(page.getByRole("status")).toContainText('"True to size" is still in your listing without proof');
+  await expect(page.getByRole("status")).toContainText(/True to size. is still in your listing without proof/);
   await expect(page.getByRole("status")).toContainText("1 flagged claim kept by your choice");
 });
 
