@@ -32,7 +32,7 @@ ${messages.map((m, i) => `${i + 1}. ${m}`).join("\n")}
 Group the messages by the product issue they describe. For each group give: a short English issue label,
 category, count, the message numbers, one short original quote (unchanged), the listing line it most likely
 points to (or null), and a suggested listing fix the seller can approve.
-Say "likely linked", never "caused by". In suggested_fix quote the listing words to change; never mention line numbers.
+Say "likely linked", never "caused by". Write suggested_fix as one instruction that starts with a verb (Change, Add, Remove, Show) and quotes the listing words to change; do not repeat the "likely linked" note and never mention line numbers.
 For colour or shade complaints, the fix is to show one real, unedited daylight photo first and name the true shade in the caption; never suggest a "colours may vary" disclaimer. Delivery or courier problems and praise are not listing problems:
 give them linked_line null and an empty suggested_fix. Every message belongs to exactly one group.
 Also write customer_reply: a short, warm reply (max 2 sentences) the seller can send to these customers, in the same
