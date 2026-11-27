@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { CheckResult } from "@/lib/check-schema";
 import { compareColour, shadeName, type Box, type ColourCheck } from "@/lib/colour";
 import { cropBox, prepareFromUrl, prepareImage, type PreparedImage } from "@/lib/image-client";
@@ -43,6 +43,14 @@ export function Checker() {
   const [report, setReport] = useState<Report | null>(null);
   const [decisions, setDecisions] = useState<Record<string, Decision>>({});
   const [finalText, setFinalText] = useState<string | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+
+  useEffect(() => {
+    if (!busy) return;
+    const started = Date.now();
+    const t = setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
+    return () => { clearInterval(t); setElapsed(0); };
+  }, [busy]);
 
   function reset() {
     setReport(null);
@@ -172,7 +180,10 @@ export function Checker() {
       </section>
 
       {busy && !report && (
-        <p className="animate-pulse text-center text-muted" aria-live="polite">Comparing the real photo with the AI image and reading the caption. A close look can take up to a minute.</p>
+        <div className="rounded-2xl border border-line bg-card p-5 text-center" aria-live="polite">
+          <p className="animate-pulse font-medium">Comparing the real photo with the AI image and reading the caption…</p>
+          <p className="mt-1 text-sm text-muted">{elapsed}s · a close look can take up to a minute</p>
+        </div>
       )}
 
       {report && real && ai && (
