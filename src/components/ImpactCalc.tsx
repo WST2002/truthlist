@@ -32,7 +32,7 @@ export function ImpactCalc() {
     <section aria-labelledby="impact" className="rounded-2xl border border-line bg-card p-5">
       <h2 id="impact" className="text-sm font-semibold uppercase tracking-wide text-muted">{t("impactTitle")}</h2>
       <p className="mt-1 text-sm text-muted">{t("impactText")}</p>
-      <div className="mt-4 grid gap-4 sm:grid-cols-4">
+      <div className="mt-4 grid items-end gap-4 sm:grid-cols-4">
         {field("orders", t("impactOrders"), t("impactPerMonth"))}
         {field("returnRate", t("impactReturnRate"), "%")}
         {field("preventedShare", t("impactPrevented"), "%")}
