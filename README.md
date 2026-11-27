@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TruthList
 
-## Getting Started
+**AI can make a listing beautiful. TruthList checks that it matches the product.**
 
-First, run the development server:
+Live: **https://truthlist.vercel.app** (no login; tap a sample listing to see it work in seconds)
+
+## The problem
+
+Small Instagram and WhatsApp sellers now turn a plain phone photo into a polished store image with AI. The image looks great, but it does not always show the product they will ship: the shade drifts, prints get redrawn, and parts the real photo never showed (a hem, the full length, the back) get invented. Captions add claims like "pure cotton" or "true to size" that nobody checked.
+
+Then the messages arrive: *"rang photo jaisa nahi"*, *"bahut tight hai"*. Parcels come back, and the seller has no idea which line of the listing caused it.
+
+- Poor product data costs Indian e-commerce about ₹5,000 crore a year, with about ₹1,900 crore in return-related costs (GS1 India and Kanvic, Feb 2026).
+- In our own test, 19 real product photos turned into AI store images with the instruction "keep it the same product" came back changed in **8 of 19** cases (7 redrawn prints, 4 invented parts, 3 shade shifts).
+
+## What TruthList does
+
+**Before the sale: verify**
+1. The seller adds the real phone photo, the AI store image and the caption (plus any facts they can prove, such as the fabric label or a size chart).
+2. Gemini describes the product in each image and lists only the differences a buyer would notice. Anything the AI image shows that the real photo cannot (a cropped hem, a hidden back) is marked *not in the real photo*.
+3. A colour check measures the product's main colours in both images (CIEDE2000 in Lab) and flags a shade change, with fabric crops side by side as evidence.
+4. Every caption claim is sorted into *visible* (colour, print, sleeves) or *needs proof* (fabric, fit). Claims without proof are marked *claim without evidence*, never "false".
+5. TruthList writes corrected listing text using only what the real photo shows and the facts given. The seller decides on each item (Accept / Edit / Keep) and approves the final text. *Keep* never turns a problem into a pass.
+
+**After the sale: learn**
+6. Paste customer DMs in Hinglish, Hindi or English. TruthList groups them, shows an original quote for each group and the listing line it most likely points to ("5 of 15 messages: runs small, likely linked to *True to size*"), and suggests a fix to accept. Delivery problems and praise are kept apart.
+
+## Why two checks
+
+In our test, image comparison by a vision model alone missed shade changes under warm shop lighting; a colour measurement on the product pixels caught them. Calibrated on our test set with Gemini product boxes: changed shades measured 9 to 16, unchanged ones 3 to 5, so TruthList asks the seller to confirm the shade from 8 upwards.
+
+## How it is built
+
+| Part | Choice |
+|---|---|
+| App | Next.js (App Router), TypeScript, Tailwind, on Vercel |
+| AI | Gemini via `@google/genai`, one request per check with a fixed JSON schema (validated with zod); model chain 3.8 Flash → 3.7 Flash → 3.6 Flash → 3.5 Flash → 3.5 Flash-Lite with a time limit per model |
+| Colour check | In the browser with culori: product box from Gemini, skin-like pixels removed, k-means (k = 3) in Lab, matched clusters, weighted CIEDE2000 |
+| Photos | Resized in the browser (EXIF rotation applied) so uploads stay small |
+| Samples | Real product photos (Unsplash licence) with the AI store images made from them, and saved real check results so the demo works even when the AI is busy |
+
+## Run it locally
 
 ```bash
+npm install
+echo "GEMINI_API_KEY=your-key" > .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Tests:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test            # unit + saved-sample regression tests
+LIVE=1 npm run test:live   # calls Gemini on two sample listings
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Made by **Wageesha Tripathi** · [LinkedIn](https://www.linkedin.com/in/wst2002/) · [Email](mailto:tripathiwageesha2002@gmail.com) · [GitHub](https://github.com/WST2002)
