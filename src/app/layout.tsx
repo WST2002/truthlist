@@ -5,6 +5,7 @@ import "./globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://truthlist.vercel.app"),
   title: "TruthList: check that your AI listing matches the product",
   description:
     "Compare your real product photo with the AI store image and your caption before the listing goes live. Built for small Instagram and WhatsApp sellers.",
