@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:live": "vitest run --reporter=verbose src/lib/gemini.live.test.ts"
+    "test:live": "vitest run --reporter=verbose src/lib/gemini.live.test.ts",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
@@ -19,6 +20,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/culori": "^4.0.1",
     "@types/node": "^20",
