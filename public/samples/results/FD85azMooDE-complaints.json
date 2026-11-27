@@ -2,8 +2,8 @@
   "result": {
     "groups": [
       {
-        "issue": "Small fit",
-        "category": "size",
+        "issue": "Tight fit",
+        "category": "fit",
         "count": 5,
         "message_ids": [
           1,
@@ -12,10 +12,10 @@
           7,
           11
         ],
-        "quote": "true to size likha tha par chhota hai",
+        "quote": "Didi dress bahut tight hai, M liya tha",
         "linked_line": 2,
-        "suggested_fix": "Update line 2 to mention that the fit runs small at chest and shoulders, likely linked to sizing guidance.",
-        "customer_reply": "Apologies that the dress fit too tight! Please feel free to exchange it for a larger size as per our shop policy."
+        "suggested_fix": "Change 'True to size' to 'Runs small, consider sizing up for a comfortable fit'. This change is likely linked to complaints about tight chest and shoulder sizing.",
+        "customer_reply": "Sincere apologies for the sizing issue! Aap shop policy ke according easily exchange request raise karke bada size mangwa sakte hain."
       },
       {
         "issue": "Colour mismatch",
@@ -27,13 +27,13 @@
           8,
           14
         ],
-        "quote": "photo me blue tha, ye toh greyish green hai",
+        "quote": "rang photo jaisa nahi hai",
         "linked_line": null,
-        "suggested_fix": "Add unedited daylight photos to show the actual greyish-green shade accurately.",
-        "customer_reply": "Rang me difference hone ke liye extremely sorry. Aap chahein toh real daylight photos check karke easy return ya refund le sakte hain."
+        "suggested_fix": "Add accurate daylight product photographs and clarify shade descriptions in the listing photos.",
+        "customer_reply": "Colour difference ke liye hum maafi maangte hain. Aap return ya exchange request initiate kar sakte hain, ya humse real daylight photos le sakte hain."
       },
       {
-        "issue": "Fabric feel",
+        "issue": "Fabric quality issue",
         "category": "fabric",
         "count": 2,
         "message_ids": [
@@ -42,11 +42,11 @@
         ],
         "quote": "Kapda cotton nahi lagta, thoda synthetic feel hai",
         "linked_line": 1,
-        "suggested_fix": "Clarify cotton weave type and finish details in line 1 to manage fabric texture expectations.",
-        "customer_reply": "Fabric feel aapko pasand nahi aaya iske liye maafi chahte hain. Aap hamari shop policy ke mutabiq return request kar sakte hain."
+        "suggested_fix": "Update 'Pure cotton' to accurately reflect the exact fabric composition and weave. This issue is likely linked to customer dissatisfaction with heat and feel.",
+        "customer_reply": "Fabric experience ke liye hamein khed hai. Aap shop policy ke mutabiq return ya refund claim kar sakte hain."
       },
       {
-        "issue": "Delivery delay and courier behavior",
+        "issue": "Delivery delay and behavior",
         "category": "delivery",
         "count": 2,
         "message_ids": [
@@ -56,7 +56,7 @@
         "quote": "parcel 6 din late aaya",
         "linked_line": null,
         "suggested_fix": "",
-        "customer_reply": "Delivery me late hone aur courier ke behaviour ke liye Hum maafi chahte hain. Hum courier partner ke saath ye issue report kar rahe hain."
+        "customer_reply": "Delivery delay aur courier person ke behavior ke liye hum dil se maafi maangte hain. Hum delivery partner se iss issue ko zaroor escalate karenge."
       },
       {
         "issue": "Product praise",
@@ -69,7 +69,7 @@
         "quote": "Nice dress, collar bahut accha hai",
         "linked_line": null,
         "suggested_fix": "",
-        "customer_reply": "Aapka bahut bahut shukriya! Humey khushi hui ki aapko collar aur high-low hem design pasand aaya."
+        "customer_reply": "Aapke pyaare feedback ke liye bahut shukriya! Khushi hui ki aapko hamari dress aur design pasand aaya."
       }
     ]
   },

@@ -32,10 +32,10 @@ ${messages.map((m, i) => `${i + 1}. ${m}`).join("\n")}
 Group the messages by the product issue they describe. For each group give: a short English issue label,
 category, count, the message numbers, one short original quote (unchanged), the listing line it most likely
 points to (or null), and a suggested listing fix the seller can approve.
-Say "likely linked", never "caused by". Delivery or courier problems and praise are not listing problems:
+Say "likely linked", never "caused by". In suggested_fix quote the listing words to change; never mention line numbers. Delivery or courier problems and praise are not listing problems:
 give them linked_line null and an empty suggested_fix. Every message belongs to exactly one group.
 Also write customer_reply: a short, warm reply (max 2 sentences) the seller can send to these customers, in the same
-language and script they used (Hinglish in Roman letters if they wrote Hinglish). Apologise where it fits and offer
+language and script most of these messages use: if most are Hinglish, reply in Hinglish in Roman letters, not English. Apologise where it fits and offer
 a practical next step (exchange for the right size, real daylight photo, refund as per the shop policy). Never promise
 anything the listing does not say, and never blame the customer.
 Return JSON only, matching the schema.`;

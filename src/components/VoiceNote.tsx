@@ -129,7 +129,7 @@ export function VoiceNote({ listing, sampleId }: { listing: string; sampleId?: s
           {r.suggested_fix && <p><span className="font-medium">{t("suggestedFix")}</span> {r.suggested_fix}</p>}
           {r.customer_reply && (
             <div className="rounded-lg border border-line bg-card p-3">
-              <p className="font-medium">{t("replyTitle")}</p>
+              <p className="font-medium">{t("replyOneTitle")}</p>
               <p className="mt-1 rounded-lg bg-[#e7f9ee] p-2">{r.customer_reply}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <a href={whatsappLink(r.customer_reply)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-[#1a7f43] px-3 py-1.5 font-semibold text-white transition hover:bg-[#156a37]">
@@ -141,7 +141,7 @@ export function VoiceNote({ listing, sampleId }: { listing: string; sampleId?: s
               </div>
             </div>
           )}
-          <p className="text-xs text-muted">{heard?.cached ? t("savedSample") : t("liveNow")}</p>
+          <p className="text-xs text-muted">{(heard?.cached ? t("savedSample") : t("liveNow")).replace(/^ · /, "")}</p>
         </div>
       )}
     </section>

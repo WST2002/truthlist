@@ -1,11 +1,11 @@
 {
   "result": {
-    "transcript": "Didi, yeh dress bahut tight hai. Maine M size liya tha, chest pe fit hi nahi ho raha. Aapne true to size likha tha. Exchange ho jayega kya?",
-    "english": "Sister, this dress is very tight. I bought size M, but it's not fitting at the chest. You wrote true to size. Can it be exchanged?",
+    "transcript": "Didi, ye dress bahut tight hai. Maine M size liya tha, chest pe fit hi nahi ho raha. Aapne true to size likha tha. Exchange ho jayega kya?",
+    "english": "Sister, this dress is very tight. I took size M, but it doesn't fit on the chest. You wrote true to size. Can it be exchanged?",
     "category": "fit",
     "linked_line": 2,
-    "suggested_fix": "Update line 2 to suggest sizing up for a broader chest fit, as 'True to size' is likely linked to fit issues around the bust.",
-    "customer_reply": "Haan bilkul, aap ise easily exchange kar sakte hain. Kripya app par exchange request raise kar dijiye, hum aapko next size bhej denge."
+    "suggested_fix": "Change 'True to size' to 'Runs small on the chest; consider sizing up' as this line is likely linked to the customer's fit issue.",
+    "customer_reply": "Aap tension mat lijiye, hum ise exchange kar denge. Please apna order ID share kar dijiye taaki hum next size dispatch kar sakein."
   },
   "lines": [
     "Pure cotton shirt dress with a band collar and a high-low hem.",

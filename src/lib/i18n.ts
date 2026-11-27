@@ -1,6 +1,7 @@
 export type Lang = "en" | "hi";
 
 const en = {
+  replyOneTitle: "Reply to this customer",
   voiceTitle: "Got a voice note from a customer?",
   voiceText: "Record it here or upload the WhatsApp voice note. TruthList listens, tells you which listing line it points to, and writes a reply.",
   voiceRecord: "Record",
@@ -136,6 +137,7 @@ const en = {
 export type Key = keyof typeof en;
 
 const hi: Record<Key, string> = {
+  replyOneTitle: "Is customer ko jawab",
   voiceTitle: "Customer ka voice note aaya hai?",
   voiceText: "Yahan record karo ya WhatsApp ka voice note upload karo. TruthList sunkar batata hai wo listing ki kaun si line ki baat hai, aur jawab likh deta hai.",
   voiceRecord: "Record karo",

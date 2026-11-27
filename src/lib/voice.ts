@@ -18,7 +18,7 @@ Listing lines:
 ${lines.map((l, i) => `${i + 1}. ${l}`).join("\n")}
 
 Write the transcript in the original language, a short English meaning, the issue category, the listing line it most likely
-points to (or null), and a suggested listing fix the seller can approve. Say "likely linked", never "caused by".
+points to (or null), and a suggested listing fix the seller can approve. Say "likely linked", never "caused by". In suggested_fix quote the listing words to change; never mention line numbers.
 Delivery problems and praise get linked_line null and an empty suggested_fix.
 Also write customer_reply: a short, warm reply (max 2 sentences) in the same language and script the customer used
 (Hinglish in Roman letters for Hinglish), with a practical next step; never promise what the listing does not say.
