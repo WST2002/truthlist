@@ -1,6 +1,5 @@
-import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
-import { DEFAULT_TIMEOUT_MS, MODEL_CHAIN, MODEL_TIMEOUT_MS } from "./gemini";
+import { generateJson } from "./gemini";
 
 export const complaintGroupSchema = z.object({
   issue: z.string().describe("Short English label, e.g. 'Tight fit'"),
@@ -37,23 +36,8 @@ give them linked_line null and an empty suggested_fix. Every message belongs to 
 Return JSON only, matching the schema.`;
 }
 
-export async function groupComplaints(listing: string, messages: string[], models: readonly string[] = MODEL_CHAIN): Promise<{ result: ComplaintsResult; lines: string[]; model: string }> {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new Error("GEMINI_API_KEY is not set: add it to .env.local or the Vercel project");
-  const gen = new GoogleGenAI({ apiKey });
+export async function groupComplaints(listing: string, messages: string[]): Promise<{ result: ComplaintsResult; lines: string[]; model: string }> {
   const lines = listingLines(listing);
-  let lastError: unknown;
-  for (const model of models) {
-    try {
-      const response = await gen.models.generateContent({
-        model,
-        contents: buildComplaintsPrompt(lines, messages),
-        config: { responseMimeType: "application/json", responseJsonSchema: z.toJSONSchema(complaintsResultSchema), temperature: 0.2, abortSignal: AbortSignal.timeout(MODEL_TIMEOUT_MS[model] ?? DEFAULT_TIMEOUT_MS) },
-      });
-      return { result: complaintsResultSchema.parse(JSON.parse(response.text ?? "")), lines, model };
-    } catch (err) {
-      lastError = err;
-    }
-  }
-  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+  const { data, model } = await generateJson([{ text: buildComplaintsPrompt(lines, messages) }], complaintsResultSchema, z.toJSONSchema(complaintsResultSchema));
+  return { result: data, lines, model };
 }

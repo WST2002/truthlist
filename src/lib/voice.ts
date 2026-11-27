@@ -1,7 +1,6 @@
-import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import { listingLines } from "./complaints";
-import { DEFAULT_TIMEOUT_MS, MODEL_CHAIN, MODEL_TIMEOUT_MS } from "./gemini";
+import { generateJson } from "./gemini";
 
 export const voiceResultSchema = z.object({
   transcript: z.string().describe("What the customer said, in the original language"),
@@ -27,32 +26,12 @@ export async function understandMessage(
   listing: string,
   message: { audio?: { mimeType: string; data: string }; text?: string },
 ): Promise<{ result: VoiceResult; lines: string[]; model: string }> {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new Error("GEMINI_API_KEY is not set: add it to .env.local or the Vercel project");
-  const gen = new GoogleGenAI({ apiKey });
   const lines = listingLines(listing);
   const parts = [
     ...(message.audio ? [{ inlineData: message.audio }] : []),
     ...(message.text ? [{ text: `Customer message: ${message.text}` }] : []),
     { text: buildVoicePrompt(lines) },
   ];
-  let lastError: unknown;
-  for (const model of MODEL_CHAIN) {
-    try {
-      const response = await gen.models.generateContent({
-        model,
-        contents: [{ role: "user", parts }],
-        config: {
-          responseMimeType: "application/json",
-          responseJsonSchema: z.toJSONSchema(voiceResultSchema),
-          temperature: 0.2,
-          abortSignal: AbortSignal.timeout(MODEL_TIMEOUT_MS[model] ?? DEFAULT_TIMEOUT_MS),
-        },
-      });
-      return { result: voiceResultSchema.parse(JSON.parse(response.text ?? "")), lines, model };
-    } catch (err) {
-      lastError = err;
-    }
-  }
-  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+  const { data, model } = await generateJson(parts, voiceResultSchema, z.toJSONSchema(voiceResultSchema));
+  return { result: data, lines, model };
 }
