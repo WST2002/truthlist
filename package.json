@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:live": "vitest run --reporter=verbose src/lib/gemini.live.test.ts",
+    "test:live": "vitest run --reporter=verbose src/lib/gemini.live.test.ts src/lib/voice.live.test.ts",
     "e2e": "playwright test"
   },
   "dependencies": {
