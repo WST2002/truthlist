@@ -12,6 +12,8 @@ export type Issue = {
   crops?: { real: string; ai: string };
   source: "image" | "colour" | "claim" | "missing";
   claimText?: string;
+  area?: string;
+  shades?: { real: string; ai: string; deltaE: number };
 };
 
 const STATUS_ORDER: IssueStatus[] = ["mismatch", "please_confirm", "cannot_confirm", "claim_without_evidence", "missing"];
@@ -38,6 +40,7 @@ export function buildIssues(result: CheckResult, colour: ColourCheck | null): Is
       title: "Shade looks different",
       detail: `In your real photo the product looks ${realShade}; the AI image shows it as ${aiShade} (colour distance ${colour.deltaE}; 8 or more is easy to see). Lighting can do this too, so check the product in daylight. If the real colour is ${realShade}, show the real photo first and name that shade.`,
       evidence: { real: colour.real[0]?.hex ?? "", ai: colour.ai[0]?.hex ?? "" },
+      shades: { real: realShade, ai: aiShade, deltaE: colour.deltaE },
       source: "colour",
     });
   }
@@ -48,6 +51,7 @@ export function buildIssues(result: CheckResult, colour: ColourCheck | null): Is
       id: `finding-${i}`,
       status: f.status === "mismatch" ? "mismatch" : "cannot_confirm",
       title: AREA_TITLE[f.area] ?? "Product changed",
+      area: f.area,
       detail: `Real photo: ${f.real_photo}. AI image: ${f.ai_image}. ${f.buyer_impact}`,
       source: "image",
     });
