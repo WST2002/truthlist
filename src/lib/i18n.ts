@@ -1,6 +1,19 @@
 export type Lang = "en" | "hi";
 
 const en = {
+  voiceTitle: "Got a voice note from a customer?",
+  voiceText: "Record it here or upload the WhatsApp voice note. TruthList listens, tells you which listing line it points to, and writes a reply.",
+  voiceRecord: "Record",
+  voiceStop: "Stop and check",
+  voiceUpload: "Upload a voice note",
+  voiceSample: "Try a sample voice note",
+  voiceSampleNote: "The sample voice note is a synthetic voice reading a typical customer message.",
+  voiceListening: "Listening to the voice note…",
+  voiceHeard: "Customer said",
+  voiceMeaning: "Meaning",
+  voiceListen: "Listen to the reply",
+  voiceMicError: "The microphone is not available here. Upload the voice note instead.",
+  voiceTooLong: "This voice note is too long. Please keep it under one minute.",
   replyTitle: "Reply to these customers",
   replyWhatsApp: "Reply on WhatsApp",
   shareWhatsApp: "Share on WhatsApp",
@@ -123,6 +136,19 @@ const en = {
 export type Key = keyof typeof en;
 
 const hi: Record<Key, string> = {
+  voiceTitle: "Customer ka voice note aaya hai?",
+  voiceText: "Yahan record karo ya WhatsApp ka voice note upload karo. TruthList sunkar batata hai wo listing ki kaun si line ki baat hai, aur jawab likh deta hai.",
+  voiceRecord: "Record karo",
+  voiceStop: "Roko aur check karo",
+  voiceUpload: "Voice note upload karo",
+  voiceSample: "Sample voice note aazmao",
+  voiceSampleNote: "Sample voice note ek computer ki awaaz hai jo aam customer message padhti hai.",
+  voiceListening: "Voice note sun rahe hain…",
+  voiceHeard: "Customer ne kaha",
+  voiceMeaning: "Matlab",
+  voiceListen: "Jawab suno",
+  voiceMicError: "Yahan microphone nahi mil raha. Voice note upload kar do.",
+  voiceTooLong: "Voice note bahut lamba hai. Ek minute se chhota rakho.",
   replyTitle: "In customers ko jawab",
   replyWhatsApp: "WhatsApp pe jawab do",
   shareWhatsApp: "WhatsApp pe bhejo",

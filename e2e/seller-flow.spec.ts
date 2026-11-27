@@ -88,3 +88,15 @@ test("the language dropdown switches to Hinglish and is remembered", async ({ pa
   await page.getByLabel("Bhasha").selectOption("en");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("checks that it matches the product");
 });
+
+test("a customer's voice note is linked to the listing line with a reply to send", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Shirt dress/ }).click();
+  await page.getByRole("button", { name: "Try a sample voice note" }).click();
+  const voice = page.getByRole("region", { name: "Got a voice note from a customer?" });
+  await expect(voice.getByText("Customer said:")).toBeVisible();
+  await expect(voice.getByText("Likely linked to your line:")).toBeVisible();
+  await expect(voice.locator("mark")).toContainText("True to size");
+  await expect(voice.getByRole("link", { name: "Reply on WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/\?text=/);
+  await expect(voice.getByRole("button", { name: /Listen to the reply/ })).toBeVisible();
+});

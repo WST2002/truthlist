@@ -12,6 +12,7 @@ import { IssueCard, type Decision } from "./IssueCard";
 import { ListingCard } from "./ListingCard";
 import { useLang } from "./LangContext";
 import { RecentChecks } from "./RecentChecks";
+import { VoiceNote } from "./VoiceNote";
 
 type Report = { id: string; result: CheckResult; colour: ColourCheck | null; issues: Issue[]; model: string; cached: boolean };
 
@@ -284,6 +285,8 @@ export function Checker() {
             sampleId={sampleId}
             sampleMessages={SAMPLES.find((x) => x.id === sampleId)?.complaints}
           />
+
+          <VoiceNote key={`voice-${sampleId ?? "own"}`} listing={caption} sampleId={SAMPLES.find((x) => x.id === sampleId)?.complaints ? sampleId : undefined} />
         </section>
       )}
       <RecentChecks entries={history} onClear={() => saveHistory([])} />

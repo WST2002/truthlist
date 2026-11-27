@@ -14,8 +14,8 @@
         ],
         "quote": "true to size likha tha par chhota hai",
         "linked_line": 2,
-        "suggested_fix": "Update line 2 to advise customers to size up as the dress runs small.",
-        "customer_reply": "Inconvenience ke liye sorry! Aap easily larger size ke sath isey exchange kar sakte hain."
+        "suggested_fix": "Update line 2 to mention that the fit runs small at chest and shoulders, likely linked to sizing guidance.",
+        "customer_reply": "Apologies that the dress fit too tight! Please feel free to exchange it for a larger size as per our shop policy."
       },
       {
         "issue": "Colour mismatch",
@@ -29,8 +29,8 @@
         ],
         "quote": "photo me blue tha, ye toh greyish green hai",
         "linked_line": null,
-        "suggested_fix": "Add unedited daylight photos to accurately reflect the dress shade.",
-        "customer_reply": "Shade me difference ke liye hum maafi chahte hain. Aap chaho toh policy ke according easy return ya refund request kar sakte hain."
+        "suggested_fix": "Add unedited daylight photos to show the actual greyish-green shade accurately.",
+        "customer_reply": "Rang me difference hone ke liye extremely sorry. Aap chahein toh real daylight photos check karke easy return ya refund le sakte hain."
       },
       {
         "issue": "Fabric feel",
@@ -42,11 +42,11 @@
         ],
         "quote": "Kapda cotton nahi lagta, thoda synthetic feel hai",
         "linked_line": 1,
-        "suggested_fix": "Clarify fabric composition and finish details in line 1.",
-        "customer_reply": "Fabric se dissatisfaction ke liye sorry! Aap humari shop policy ke according isey return karke refund le sakte hain."
+        "suggested_fix": "Clarify cotton weave type and finish details in line 1 to manage fabric texture expectations.",
+        "customer_reply": "Fabric feel aapko pasand nahi aaya iske liye maafi chahte hain. Aap hamari shop policy ke mutabiq return request kar sakte hain."
       },
       {
-        "issue": "Delivery issues",
+        "issue": "Delivery delay and courier behavior",
         "category": "delivery",
         "count": 2,
         "message_ids": [
@@ -56,7 +56,7 @@
         "quote": "parcel 6 din late aaya",
         "linked_line": null,
         "suggested_fix": "",
-        "customer_reply": "Delivery me hui pareshani ke liye maafi chahte hain. Hum courier partner ke sath is issue ko raise kar rahe hain."
+        "customer_reply": "Delivery me late hone aur courier ke behaviour ke liye Hum maafi chahte hain. Hum courier partner ke saath ye issue report kar rahe hain."
       },
       {
         "issue": "Product praise",
@@ -66,10 +66,10 @@
           10,
           15
         ],
-        "quote": "Loved the high-low hem!",
+        "quote": "Nice dress, collar bahut accha hai",
         "linked_line": null,
         "suggested_fix": "",
-        "customer_reply": "Thank you so much! Humey bahut khushi hui ki aapko dress design pasand aaya."
+        "customer_reply": "Aapka bahut bahut shukriya! Humey khushi hui ki aapko collar aur high-low hem design pasand aaya."
       }
     ]
   },
