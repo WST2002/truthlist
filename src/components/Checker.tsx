@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CheckResult } from "@/lib/check-schema";
 import { compareColour, shadeName, type Box, type ColourCheck } from "@/lib/colour";
 import { cropBox, prepareFromUrl, prepareImage, type PreparedImage } from "@/lib/image-client";
@@ -44,6 +44,16 @@ export function Checker() {
   const [decisions, setDecisions] = useState<Record<string, Decision>>({});
   const [finalText, setFinalText] = useState<string | null>(null);
   const [elapsed, setElapsed] = useState(0);
+  const resultRef = useRef<HTMLElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (report) resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [report]);
+
+  useEffect(() => {
+    if (busy) progressRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [busy]);
 
   useEffect(() => {
     if (!busy) return;
@@ -180,14 +190,14 @@ export function Checker() {
       </section>
 
       {busy && !report && (
-        <div className="rounded-2xl border border-line bg-card p-5 text-center" aria-live="polite">
+        <div ref={progressRef} className="rounded-2xl border border-line bg-card p-5 text-center" aria-live="polite">
           <p className="animate-pulse font-medium">Comparing the real photo with the AI image and reading the caption…</p>
           <p className="mt-1 text-sm text-muted">{elapsed}s · a close look can take up to a minute</p>
         </div>
       )}
 
       {report && real && ai && (
-        <section aria-labelledby="result" className="space-y-5">
+        <section ref={resultRef} aria-labelledby="result" className="scroll-mt-4 space-y-5">
           <div className={`rounded-2xl p-5 ${verdict === "matches" ? "bg-ok-soft" : "bg-warn-soft"}`}>
             <h2 id="result" className="text-xl font-semibold">
               {verdict === "matches" ? "The AI image matches the real product" : "This listing needs a look before it goes live"}
