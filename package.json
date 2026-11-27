@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:live": "vitest run --reporter=verbose src/lib/gemini.live.test.ts"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
@@ -26,6 +28,7 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
+    "vite": "^8.4.0",
     "vitest": "^5.1.2"
   }
 }
