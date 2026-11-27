@@ -1,0 +1,110 @@
+import type { VoiceResult } from "./voice";
+
+const API = "https://api.telegram.org";
+
+export type TgMessage = {
+  message_id: number;
+  chat: { id: number };
+  text?: string;
+  voice?: { file_id: string; mime_type?: string; file_size?: number; duration?: number };
+  audio?: { file_id: string; mime_type?: string; file_size?: number };
+};
+export type TgUpdate = { update_id: number; message?: TgMessage };
+
+export type Command =
+  | { kind: "start" }
+  | { kind: "listing"; text: string }
+  | { kind: "message"; text: string }
+  | { kind: "voice" }
+  | { kind: "ignore" };
+
+export const DEMO_LISTING = "Pure cotton shirt dress with a band collar and a high-low hem. True to size, perfect for summer.";
+
+export function parseMessage(m: TgMessage): Command {
+  if (m.voice || m.audio) return { kind: "voice" };
+  const text = m.text?.trim();
+  if (!text) return { kind: "ignore" };
+  if (/^\/(start|help)\b/.test(text)) return { kind: "start" };
+  const listing = text.match(/^\/listing(?:@\w+)?\s+([\s\S]+)/);
+  if (listing) return { kind: "listing", text: listing[1].trim() };
+  if (text.startsWith("/")) return { kind: "start" };
+  return { kind: "message", text };
+}
+
+/** The current listing lives in the bot's pinned message, so the bot needs no database. */
+export const LISTING_PREFIX = "Current listing:\n";
+
+export function listingFromPinned(pinnedText: string | undefined): string | null {
+  return pinnedText?.startsWith(LISTING_PREFIX) ? pinnedText.slice(LISTING_PREFIX.length).trim() : null;
+}
+
+const CATEGORY_LABEL: Record<VoiceResult["category"], string> = {
+  fit: "Fit",
+  colour: "Colour",
+  fabric: "Fabric",
+  print: "Print",
+  size: "Size",
+  quality: "Quality",
+  delivery: "Delivery",
+  praise: "Praise",
+  other: "Other",
+};
+
+export function formatReply(r: VoiceResult, lines: string[], usingDemo: boolean): string {
+  const out = [`🗣 "${r.transcript}"`, `Meaning: ${r.english}`, `Issue: ${CATEGORY_LABEL[r.category]}`];
+  if (r.linked_line && lines[r.linked_line - 1]) out.push(`Likely linked to your line: "${lines[r.linked_line - 1]}"`);
+  if (r.suggested_fix) out.push(`Suggested fix: ${r.suggested_fix}`);
+  else if (r.category === "delivery") out.push("This is a delivery problem, not a listing problem.");
+  if (usingDemo) out.push("\n(Using the demo listing. Send /listing followed by your caption to use your own.)");
+  return out.join("\n");
+}
+
+export const START_TEXT = [
+  "Hi! I am TruthList.",
+  "Forward me a customer's voice note or message (Hinglish, Hindi or English) and I will tell you which line of your listing it points to and how to fix it.",
+  "",
+  "Set your listing first:",
+  "/listing Pure cotton kurti, true to size, sky blue with white flowers",
+  "",
+  "Full check of photos and captions: https://truthlist.vercel.app",
+].join("\n");
+
+export class Telegram {
+  constructor(private token: string) {}
+
+  async call<T>(method: string, body: Record<string, unknown>): Promise<T> {
+    const res = await fetch(`${API}/bot${this.token}/${method}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(15_000),
+    });
+    const json = (await res.json()) as { ok: boolean; result: T; description?: string };
+    if (!json.ok) throw new Error(`Telegram ${method} failed: ${json.description}`);
+    return json.result;
+  }
+
+  send(chatId: number, text: string, replyTo?: number) {
+    return this.call<{ message_id: number }>("sendMessage", {
+      chat_id: chatId,
+      text,
+      ...(replyTo ? { reply_parameters: { message_id: replyTo } } : {}),
+    });
+  }
+
+  async pinnedText(chatId: number): Promise<string | undefined> {
+    const chat = await this.call<{ pinned_message?: { text?: string } }>("getChat", { chat_id: chatId });
+    return chat.pinned_message?.text;
+  }
+
+  pin(chatId: number, messageId: number) {
+    return this.call("pinChatMessage", { chat_id: chatId, message_id: messageId, disable_notification: true });
+  }
+
+  async download(fileId: string): Promise<Buffer> {
+    const file = await this.call<{ file_path: string }>("getFile", { file_id: fileId });
+    const res = await fetch(`${API}/file/bot${this.token}/${file.file_path}`, { signal: AbortSignal.timeout(15_000) });
+    if (!res.ok) throw new Error(`Telegram download failed: ${res.status}`);
+    return Buffer.from(await res.arrayBuffer());
+  }
+}
