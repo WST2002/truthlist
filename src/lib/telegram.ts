@@ -71,10 +71,12 @@ export function formatReply(r: VoiceResult, lines: string[], usingDemo: boolean)
 }
 
 export const START_TEXT = [
+  "Namaste! Main TruthList hoon. Customer ka voice note ya message mujhe forward karo, main bataunga listing ki kaun si baat se shikayat aayi, kya sudhaarna hai, aur customer ko kya jawab dena hai.",
+  "",
   "Hi! I am TruthList.",
   "Forward me a customer's voice note or message (Hinglish, Hindi or English) and I will tell you which line of your listing it points to and how to fix it.",
   "",
-  "Set your listing first:",
+  "Pehle apni listing set karo / Set your listing first:",
   "/listing Pure cotton kurti, true to size, sky blue with white flowers",
   "",
   "Full check of photos and captions: https://truthlist.vercel.app",
