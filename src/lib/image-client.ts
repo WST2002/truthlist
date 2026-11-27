@@ -1,0 +1,37 @@
+import type { Pixels } from "./colour";
+
+export type PreparedImage = { url: string; mimeType: "image/jpeg"; data: string; pixels: Pixels };
+
+const MAX_SIDE = 1024;
+
+async function toBitmap(source: Blob): Promise<ImageBitmap> {
+  // "from-image" applies the phone's EXIF rotation so the model sees the photo upright.
+  return createImageBitmap(source, { imageOrientation: "from-image" });
+}
+
+/** Resizes in the browser (keeps the request small) and returns base64 JPEG plus raw pixels for the shade check. */
+export async function prepareImage(source: Blob): Promise<PreparedImage> {
+  if (/heic|heif/i.test(source.type)) {
+    throw new Error("This photo is in HEIC format. Please choose a JPG or PNG photo.");
+  }
+  const bitmap = await toBitmap(source);
+  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const width = Math.round(bitmap.width * scale);
+  const height = Math.round(bitmap.height * scale);
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new Error("Your browser could not read this photo. Please try another browser.");
+  ctx.drawImage(bitmap, 0, 0, width, height);
+  bitmap.close();
+  const url = canvas.toDataURL("image/jpeg", 0.82);
+  const pixels = { data: ctx.getImageData(0, 0, width, height).data, width, height };
+  return { url, mimeType: "image/jpeg", data: url.split(",")[1], pixels };
+}
+
+export async function prepareFromUrl(url: string): Promise<PreparedImage> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Could not load ${url}`);
+  return prepareImage(await res.blob());
+}
