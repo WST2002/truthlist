@@ -137,7 +137,7 @@ export function Checker() {
     <div className="space-y-8">
       <section aria-labelledby="samples" className="rounded-2xl border border-line bg-card p-5">
         <h2 id="samples" className="text-sm font-semibold uppercase tracking-wide text-muted">Try a sample listing</h2>
-        <p className="mt-1 text-sm text-muted">Real product photos and the AI store images made from them.</p>
+        <p className="mt-1 text-sm text-muted">Real product photos and the AI store images made from them. Samples open a saved result of a real check, so they load instantly; your own listing below is checked live.</p>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {SAMPLES.map((s) => (
             <button
@@ -171,11 +171,13 @@ export function Checker() {
           className="mt-1 w-full rounded-xl border border-line bg-paper p-3 text-base outline-none focus:border-accent"
         />
         <label className="mt-3 block text-sm font-medium" htmlFor="facts">Facts you can prove <span className="font-normal text-muted">(optional: fabric, size chart, care)</span></label>
+        <p id="facts-hint" className="text-xs text-muted">Claims like &ldquo;pure cotton&rdquo; or &ldquo;true to size&rdquo; count as proven only when you add them here, for example from the fabric label or your size chart.</p>
         <input
           id="facts"
           value={facts}
           onChange={(e) => { setFacts(e.target.value); setReport(null); }}
           placeholder="Fabric: 100% cotton (label). Size M: chest 38 in"
+          aria-describedby="facts-hint"
           className="mt-1 w-full rounded-xl border border-line bg-paper p-3 text-base outline-none focus:border-accent"
         />
         <button
@@ -204,7 +206,7 @@ export function Checker() {
             </h2>
             <p className="mt-1 text-sm text-muted">
               {report.issues.filter((i) => i.status !== "missing").length} things to check · shade distance {report.colour?.deltaE ?? "n/a"}
-              {report.cached ? " · saved result from our test" : ""}
+              {report.cached ? " · saved result of a real check (sample)" : " · checked live just now"}
             </p>
           </div>
 

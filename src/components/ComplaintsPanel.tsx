@@ -59,7 +59,7 @@ export function ComplaintsPanel({ listing, sampleId, sampleMessages }: { listing
 
       {data && (
         <div className="mt-5 space-y-3">
-          <p className="text-sm text-muted">{total} messages in {data.groups.length} groups{data.cached ? " · saved result from our test" : ""}</p>
+          <p className="text-sm text-muted">{total} messages in {data.groups.length} groups{data.cached ? " · saved result of a real check (sample)" : " · grouped live just now"}</p>
           {groups.map((g, i) => {
             const line = g.linked_line ? data.lines[g.linked_line - 1] : null;
             const listingIssue = LISTING_ISSUE.has(g.category) && g.suggested_fix;

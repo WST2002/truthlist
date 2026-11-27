@@ -36,7 +36,7 @@ export function buildIssues(result: CheckResult, colour: ColourCheck | null): Is
       id: "shade",
       status: "please_confirm",
       title: "Shade looks different",
-      detail: `The real product looks ${realShade}; the AI image shows it as ${aiShade} (colour distance ${colour.deltaE}; 8 or more is easy to see). Show the real photo first and name the true shade.`,
+      detail: `In your real photo the product looks ${realShade}; the AI image shows it as ${aiShade} (colour distance ${colour.deltaE}; 8 or more is easy to see). Lighting can do this too, so check the product in daylight. If the real colour is ${realShade}, show the real photo first and name that shade.`,
       evidence: { real: colour.real[0]?.hex ?? "", ai: colour.ai[0]?.hex ?? "" },
       source: "colour",
     });

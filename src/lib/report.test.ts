@@ -19,6 +19,7 @@ describe("buildIssues", () => {
     const issues = buildIssues(base, colour(16));
     expect(issues[0]).toMatchObject({ status: "please_confirm", source: "colour", evidence: { real: "#6a6e68", ai: "#6e93ac" } });
     expect(issues[0].detail).toContain("looks grey-green; the AI image shows it as dusty blue");
+    expect(issues[0].detail).toContain("check the product in daylight");
     expect(overallVerdict(issues)).toBe("review_needed");
   });
 

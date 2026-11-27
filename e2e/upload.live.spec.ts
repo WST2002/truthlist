@@ -12,6 +12,6 @@ test("a seller uploads their own photos and caption and gets a real check", asyn
   await page.getByRole("button", { name: "Check this listing" }).click();
   await expect(page.getByText(/s · a close look can take up to a minute/)).toBeVisible();
   await expect(page.locator("#result")).toBeVisible({ timeout: 280_000 });
-  await expect(page.locator("#result")).not.toContainText("saved result");
+  await expect(page.locator("#result")).toContainText("checked live just now");
   await expect(page.getByRole("group", { name: /Decision for/ }).first()).toBeVisible();
 });
