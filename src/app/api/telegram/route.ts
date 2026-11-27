@@ -1,5 +1,6 @@
 import { after } from "next/server";
-import { DEMO_LISTING, LISTING_PREFIX, listingFromPinned, parseMessage, START_TEXT, Telegram, formatReply, type TgMessage, type TgUpdate } from "@/lib/telegram";
+import { applyFix } from "@/lib/rewrite";
+import { APPLY_FIX, APPLY_KEYBOARD, DEMO_LISTING, fixFromReply, LISTING_PREFIX, listingFromPinned, parseMessage, START_TEXT, Telegram, formatReply, type TgCallback, type TgMessage, type TgUpdate } from "@/lib/telegram";
 import { understandMessage } from "@/lib/voice";
 
 export const maxDuration = 240;
@@ -39,10 +40,32 @@ async function handle(tg: Telegram, m: TgMessage) {
       message = { text: cmd.text };
     }
     const { result, lines } = await understandMessage(listing, message);
-    await tg.send(chatId, formatReply(result, lines, !saved), m.message_id);
+    await tg.send(chatId, formatReply(result, lines, !saved), m.message_id, result.suggested_fix ? APPLY_KEYBOARD : undefined);
   } catch (err) {
     console.error("telegram message failed", err);
     await tg.send(chatId, "Sorry, I could not process that right now. Please try again in a minute.", m.message_id);
+  }
+}
+
+async function handleApply(tg: Telegram, cb: TgCallback) {
+  const msg = cb.message;
+  const fix = fixFromReply(msg?.text);
+  if (!msg || cb.data !== APPLY_FIX || !fix) {
+    await tg.answerCallback(cb.id, "Nothing to apply here.");
+    return;
+  }
+  await tg.answerCallback(cb.id, "Updating your listing…");
+  const chatId = msg.chat.id;
+  try {
+    const current = listingFromPinned(await tg.pinnedText(chatId).catch(() => undefined)) ?? DEMO_LISTING;
+    const updated = await applyFix(current, fix);
+    await tg.clearKeyboard(chatId, msg.message_id).catch(() => undefined);
+    const sent = await tg.send(chatId, `${LISTING_PREFIX}${updated}`);
+    await tg.pin(chatId, sent.message_id).catch(() => undefined);
+    await tg.send(chatId, `✅ Fix applied. Your updated listing is pinned above.\n\nBefore: ${current}\nAfter: ${updated}`);
+  } catch (err) {
+    console.error("telegram apply failed", err);
+    await tg.send(chatId, "Sorry, I could not update the listing right now. Please try again in a minute.");
   }
 }
 
@@ -54,7 +77,9 @@ export async function POST(request: Request) {
 
   const update = (await request.json().catch(() => null)) as TgUpdate | null;
   const message = update?.message;
+  const callback = update?.callback_query;
   // Answer Telegram at once (so it does not retry) and do the slow AI work after the response.
   if (message) after(() => handle(new Telegram(token), message));
+  if (callback) after(() => handleApply(new Telegram(token), callback));
   return Response.json({ ok: true });
 }

@@ -17,7 +17,7 @@ async function call(method, body) {
   return json.result;
 }
 
-await call("setWebhook", { url: `${base}/api/telegram`, secret_token: secret, allowed_updates: ["message"], drop_pending_updates: true });
+await call("setWebhook", { url: `${base}/api/telegram`, secret_token: secret, allowed_updates: ["message", "callback_query"], drop_pending_updates: true });
 await call("setMyCommands", {
   commands: [
     { command: "listing", description: "Set the listing caption to check messages against" },

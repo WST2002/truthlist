@@ -9,7 +9,17 @@ export type TgMessage = {
   voice?: { file_id: string; mime_type?: string; file_size?: number; duration?: number };
   audio?: { file_id: string; mime_type?: string; file_size?: number };
 };
-export type TgUpdate = { update_id: number; message?: TgMessage };
+export type TgCallback = { id: string; data?: string; message?: { message_id: number; chat: { id: number }; text?: string } };
+export type TgUpdate = { update_id: number; message?: TgMessage; callback_query?: TgCallback };
+
+export const APPLY_FIX = "apply_fix";
+export const APPLY_KEYBOARD = { inline_keyboard: [[{ text: "✅ Apply this fix to my listing", callback_data: APPLY_FIX }]] };
+
+/** The fix line of one of the bot's own answers, so the button needs no stored state. */
+export function fixFromReply(text: string | undefined): string | null {
+  const m = text?.match(/^Suggested fix: (.+)$/m);
+  return m ? m[1].trim() : null;
+}
 
 export type Command =
   | { kind: "start" }
@@ -85,13 +95,22 @@ export class Telegram {
     return json.result;
   }
 
-  send(chatId: number, text: string, replyTo?: number) {
+  send(chatId: number, text: string, replyTo?: number, keyboard?: object) {
     return this.call<{ message_id: number }>("sendMessage", {
       chat_id: chatId,
       text,
       link_preview_options: { is_disabled: true },
+      ...(keyboard ? { reply_markup: keyboard } : {}),
       ...(replyTo ? { reply_parameters: { message_id: replyTo } } : {}),
     });
+  }
+
+  answerCallback(id: string, text?: string) {
+    return this.call("answerCallbackQuery", { callback_query_id: id, ...(text ? { text } : {}) });
+  }
+
+  clearKeyboard(chatId: number, messageId: number) {
+    return this.call("editMessageReplyMarkup", { chat_id: chatId, message_id: messageId, reply_markup: { inline_keyboard: [] } });
   }
 
   async pinnedText(chatId: number): Promise<string | undefined> {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatReply, LISTING_PREFIX, listingFromPinned, parseMessage } from "./telegram";
+import { fixFromReply, formatReply, LISTING_PREFIX, listingFromPinned, parseMessage } from "./telegram";
 
 const msg = (extra: object) => ({ message_id: 1, chat: { id: 7 }, ...extra });
 
@@ -38,5 +38,13 @@ describe("formatReply", () => {
     const text = formatReply({ transcript: "late aaya", english: "Arrived late", category: "delivery", linked_line: null, suggested_fix: "", customer_reply: "" }, [], true);
     expect(text).toContain("delivery problem, not a listing problem");
     expect(text).toContain("demo listing");
+  });
+});
+
+describe("fixFromReply", () => {
+  it("reads the fix line from the bot's own answer", () => {
+    expect(fixFromReply('🗣 "tight"\nIssue: Fit\nSuggested fix: Change "True to size" to "Runs small"\n\nReply you can send:\nSorry')).toBe('Change "True to size" to "Runs small"');
+    expect(fixFromReply("no fix here")).toBeNull();
+    expect(fixFromReply(undefined)).toBeNull();
   });
 });
