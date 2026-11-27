@@ -6,7 +6,7 @@ const box = z
   .describe("[ymin, xmin, ymax, xmax] on a 0-1000 scale");
 
 export const findingSchema = z.object({
-  area: z.enum(["colour", "print", "shape", "part", "texture"]),
+  area: z.enum(["different_product", "colour", "print", "shape", "part", "texture"]),
   status: z.enum(["mismatch", "cannot_confirm"]),
   real_photo: z.string().describe("What the real photo shows"),
   ai_image: z.string().describe("What the AI image shows instead"),

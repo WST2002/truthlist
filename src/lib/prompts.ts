@@ -18,6 +18,7 @@ Step 2: describe the product in Image 2 the same way.
 Step 3: compare. List ONLY differences that a buyer holding the real product would notice
 ("this is not what the picture showed"). Anything shown in Image 2 that is not visible in Image 1 is "cannot_confirm".
 Small redraws a buyer would not notice are not findings. If nothing differs, findings is an empty list.
+If Image 2 shows a different product altogether (not the same item), return one finding with area "different_product".
 Give product boxes [ymin, xmin, ymax, xmax] on a 0-1000 scale for each image, covering the product only
 (no person's head, no stand, no props).
 

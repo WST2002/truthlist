@@ -54,6 +54,13 @@ describe("buildIssues", () => {
   });
 });
 
+describe("different product", () => {
+  it("titles a different-product finding plainly", () => {
+    const issues = buildIssues({ ...base, findings: [{ area: "different_product", status: "mismatch", real_photo: "shirt dress", ai_image: "cushion", buyer_impact: "wrong item", confidence: "high" }] }, null);
+    expect(issues[0].title).toBe("Different product: this is not the same item");
+  });
+});
+
 describe("recheckListing", () => {
   const issues = buildIssues({
     ...base,

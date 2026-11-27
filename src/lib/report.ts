@@ -17,6 +17,7 @@ export type Issue = {
 const STATUS_ORDER: IssueStatus[] = ["mismatch", "please_confirm", "cannot_confirm", "claim_without_evidence", "missing"];
 
 const AREA_TITLE: Record<string, string> = {
+  different_product: "Different product: this is not the same item",
   colour: "Colour changed",
   print: "Print redrawn",
   shape: "Shape changed",
