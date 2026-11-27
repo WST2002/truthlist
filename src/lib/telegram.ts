@@ -55,6 +55,7 @@ export function formatReply(r: VoiceResult, lines: string[], usingDemo: boolean)
   if (r.linked_line && lines[r.linked_line - 1]) out.push(`Likely linked to your line: "${lines[r.linked_line - 1]}"`);
   if (r.suggested_fix) out.push(`Suggested fix: ${r.suggested_fix}`);
   else if (r.category === "delivery") out.push("This is a delivery problem, not a listing problem.");
+  if (r.customer_reply) out.push(`\nReply you can send:\n${r.customer_reply}`);
   if (usingDemo) out.push("\n(Using the demo listing. Send /listing followed by your caption to use your own.)");
   return out.join("\n");
 }

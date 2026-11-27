@@ -8,6 +8,7 @@ export const voiceResultSchema = z.object({
   category: z.enum(["fit", "colour", "fabric", "print", "size", "quality", "delivery", "praise", "other"]),
   linked_line: z.number().int().min(1).nullable(),
   suggested_fix: z.string().describe("A listing change the seller can approve; empty for delivery or praise"),
+  customer_reply: z.string().describe("Short, warm reply to this customer in the language they used"),
 });
 export type VoiceResult = z.infer<typeof voiceResultSchema>;
 
@@ -18,7 +19,10 @@ ${lines.map((l, i) => `${i + 1}. ${l}`).join("\n")}
 
 Write the transcript in the original language, a short English meaning, the issue category, the listing line it most likely
 points to (or null), and a suggested listing fix the seller can approve. Say "likely linked", never "caused by".
-Delivery problems and praise get linked_line null and an empty suggested_fix. Return JSON only, matching the schema.`;
+Delivery problems and praise get linked_line null and an empty suggested_fix.
+Also write customer_reply: a short, warm reply (max 2 sentences) in the same language and script the customer used
+(Hinglish in Roman letters for Hinglish), with a practical next step; never promise what the listing does not say.
+Return JSON only, matching the schema.`;
 }
 
 /** Understands one customer message (audio or text) against the seller's listing. */

@@ -25,16 +25,17 @@ describe("listingFromPinned", () => {
 describe("formatReply", () => {
   it("names the linked listing line and the fix", () => {
     const text = formatReply(
-      { transcript: "bahut tight hai", english: "It is very tight", category: "fit", linked_line: 2, suggested_fix: "Say it runs small" },
+      { transcript: "bahut tight hai", english: "It is very tight", category: "fit", linked_line: 2, suggested_fix: "Say it runs small", customer_reply: "Sorry didi, size exchange kar dete hain." },
       ["Pure cotton dress.", "True to size."],
       false,
     );
     expect(text).toContain('Likely linked to your line: "True to size."');
     expect(text).toContain("Suggested fix: Say it runs small");
+    expect(text).toContain("Reply you can send:\nSorry didi, size exchange kar dete hain.");
   });
 
   it("explains that delivery is not a listing problem", () => {
-    const text = formatReply({ transcript: "late aaya", english: "Arrived late", category: "delivery", linked_line: null, suggested_fix: "" }, [], true);
+    const text = formatReply({ transcript: "late aaya", english: "Arrived late", category: "delivery", linked_line: null, suggested_fix: "", customer_reply: "" }, [], true);
     expect(text).toContain("delivery problem, not a listing problem");
     expect(text).toContain("demo listing");
   });
