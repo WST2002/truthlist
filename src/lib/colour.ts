@@ -1,5 +1,4 @@
-import { differenceCiede2000, type Lab } from "culori";
-import { converter } from "culori";
+import { converter, differenceCiede2000, type Lab } from "culori";
 
 export type Box = [number, number, number, number];
 export type Pixels = { data: Uint8ClampedArray | Uint8Array; width: number; height: number };
@@ -11,6 +10,7 @@ export const SHADE_FLAG_THRESHOLD = 8;
 
 const toLab = converter("lab");
 const toRgb = converter("rgb");
+const toLch = converter("lch");
 const de2000 = differenceCiede2000();
 
 function isSkin(r: number, g: number, b: number): boolean {
@@ -93,4 +93,24 @@ export function compareColour(real: Pixels, realBox: Box, ai: Pixels, aiBox: Box
   const a = kmeans(productLab(ai, aiBox));
   const deltaE = Math.round(clusterDistance(r, a) * 10) / 10;
   return { deltaE, real: r, ai: a, flagged: deltaE >= threshold };
+}
+
+const HUES: [number, string][] = [
+  [20, "red"], [50, "orange"], [95, "yellow"], [160, "green"], [200, "teal"], [295, "blue"], [335, "purple"], [355, "pink"], [360, "red"],
+];
+
+/** Plain shade name for a colour, e.g. "grey-green", "dusty blue", "deep navy blue". */
+export function shadeName(hex: string): string {
+  const c = toLch(hex);
+  if (!c) return hex;
+  const l = c.l ?? 0;
+  const chroma = c.c ?? 0;
+  const hue = ((c.h ?? 0) + 360) % 360;
+  const family = HUES.find(([max]) => hue < max)?.[1] ?? "red";
+  if (family === "blue" && l < 35 && chroma >= 10) return "navy blue";
+  const tone = l < 25 ? "deep " : l > 80 ? "light " : "";
+  if (chroma < 3) return `${tone}grey`.trim();
+  if (chroma < 10) return `${tone}grey-${family}`.trim();
+  if (chroma < 22) return `${tone}dusty ${family}`.trim();
+  return `${tone}${family}`.trim();
 }

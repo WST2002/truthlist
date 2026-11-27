@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { compareColour, kmeans, type Box, type Pixels } from "./colour";
+import { compareColour, kmeans, shadeName, type Box, type Pixels } from "./colour";
 
 async function load(file: string): Promise<Pixels> {
   const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -34,5 +34,19 @@ describe("compareColour on real sample pairs (boxes from Gemini)", () => {
     const r = compareColour(real, [75, 232, 920, 881] as Box, ai, [119, 275, 852, 818] as Box);
     console.log("kurti", r.deltaE, r.real.map((c) => c.hex), r.ai.map((c) => c.hex));
     expect(r.flagged).toBe(false);
+  });
+});
+
+describe("shadeName", () => {
+  it("names the shirt dress shades the way a seller would", () => {
+    expect(shadeName("#6a6e68")).toBe("grey-green");
+    expect(shadeName("#6e93ac")).toBe("dusty blue");
+  });
+
+  it("names strong colours plainly", () => {
+    expect(shadeName("#e5b319")).toBe("yellow");
+    expect(shadeName("#1f2a5a")).toBe("navy blue");
+    expect(shadeName("#808080")).toBe("grey");
+    expect(shadeName("#800080")).toBe("purple");
   });
 });
