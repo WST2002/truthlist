@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { CheckResult } from "./check-schema";
 import type { ColourCheck } from "./colour";
-import { buildIssues, overallVerdict } from "./report";
+import { buildIssues, overallVerdict, recheckListing, withTrueShade } from "./report";
 
 const base: CheckResult = {
   real_description: "", ai_description: "",
@@ -18,6 +18,7 @@ describe("buildIssues", () => {
   it("adds a please-confirm shade issue when the colour check flags and vision did not", () => {
     const issues = buildIssues(base, colour(16));
     expect(issues[0]).toMatchObject({ status: "please_confirm", source: "colour", evidence: { real: "#6a6e68", ai: "#6e93ac" } });
+    expect(issues[0].detail).toContain("looks grey-green; the AI image shows it as dusty blue");
     expect(overallVerdict(issues)).toBe("review_needed");
   });
 
@@ -50,5 +51,38 @@ describe("buildIssues", () => {
   it("calls a listing with only unproven claims a match on the images", () => {
     const issues = buildIssues({ ...base, claims: [{ text: "True to size", type: "needs_proof", status: "claim_without_evidence", reason: "" }] }, null);
     expect(overallVerdict(issues)).toBe("matches");
+  });
+});
+
+describe("recheckListing", () => {
+  const issues = buildIssues({
+    ...base,
+    claims: [
+      { text: "Pure cotton", type: "needs_proof", status: "claim_without_evidence", reason: "" },
+      { text: "True to size", type: "needs_proof", status: "claim_without_evidence", reason: "" },
+      { text: "band collar", type: "visible", status: "supported", reason: "" },
+    ],
+  }, null);
+
+  it("reports which flagged claims were removed and which are still in the final text", () => {
+    expect(recheckListing("Grey-green shirt dress with a band collar. True to size.", issues)).toEqual([
+      { claim: "Pure cotton", stillThere: false },
+      { claim: "True to size", stillThere: true },
+    ]);
+  });
+
+  it("ignores case and punctuation", () => {
+    expect(recheckListing("PURE-COTTON dress", issues)[0]).toEqual({ claim: "Pure cotton", stillThere: true });
+  });
+});
+
+describe("withTrueShade", () => {
+  it("replaces the first colour word with the real shade", () => {
+    expect(withTrueShade("Blue shirt dress with a band collar.", "grey-green")).toBe("Grey-green shirt dress with a band collar.");
+    expect(withTrueShade("Shirt dress in dusty blue, high-low hem.", "grey-green")).toBe("Shirt dress in grey-green, high-low hem.");
+  });
+
+  it("leaves text without a colour word alone", () => {
+    expect(withTrueShade("Shirt dress with a band collar.", "grey-green")).toBe("Shirt dress with a band collar.");
   });
 });

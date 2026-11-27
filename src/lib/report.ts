@@ -1,5 +1,5 @@
 import type { CheckResult } from "./check-schema";
-import type { ColourCheck } from "./colour";
+import { shadeName, type ColourCheck } from "./colour";
 
 export type IssueStatus = "mismatch" | "please_confirm" | "claim_without_evidence" | "cannot_confirm" | "missing";
 
@@ -11,6 +11,7 @@ export type Issue = {
   evidence?: { real: string; ai: string };
   crops?: { real: string; ai: string };
   source: "image" | "colour" | "claim" | "missing";
+  claimText?: string;
 };
 
 const STATUS_ORDER: IssueStatus[] = ["mismatch", "please_confirm", "cannot_confirm", "claim_without_evidence", "missing"];
@@ -28,11 +29,13 @@ export function buildIssues(result: CheckResult, colour: ColourCheck | null): Is
   const issues: Issue[] = [];
 
   if (colour?.flagged && !result.findings.some((f) => f.area === "colour" && f.status === "mismatch")) {
+    const realShade = colour.real[0] ? shadeName(colour.real[0].hex) : "the real colour";
+    const aiShade = colour.ai[0] ? shadeName(colour.ai[0].hex) : "another colour";
     issues.push({
       id: "shade",
       status: "please_confirm",
       title: "Shade looks different",
-      detail: `The main colours of the product differ by ${colour.deltaE} (colour distance; 8 or more is easy to see). Show the real photo first and name the true shade.`,
+      detail: `The real product looks ${realShade}; the AI image shows it as ${aiShade} (colour distance ${colour.deltaE}; 8 or more is easy to see). Show the real photo first and name the true shade.`,
       evidence: { real: colour.real[0]?.hex ?? "", ai: colour.ai[0]?.hex ?? "" },
       source: "colour",
     });
@@ -51,11 +54,11 @@ export function buildIssues(result: CheckResult, colour: ColourCheck | null): Is
 
   result.claims.forEach((c, i) => {
     if (c.status === "contradicted") {
-      issues.push({ id: `claim-${i}`, status: "mismatch", title: `"${c.text}" does not match the photo`, detail: c.reason, source: "claim" });
+      issues.push({ id: `claim-${i}`, status: "mismatch", title: `"${c.text}" does not match the photo`, detail: c.reason, source: "claim", claimText: c.text });
     } else if (c.status === "cannot_tell" && c.type === "visible") {
-      issues.push({ id: `claim-${i}`, status: "cannot_confirm", title: `"${c.text}" is not visible in the real photo`, detail: c.reason, source: "claim" });
+      issues.push({ id: `claim-${i}`, status: "cannot_confirm", title: `"${c.text}" is not visible in the real photo`, detail: c.reason, source: "claim", claimText: c.text });
     } else if (c.status === "claim_without_evidence") {
-      issues.push({ id: `claim-${i}`, status: "claim_without_evidence", title: `"${c.text}" has no proof yet`, detail: c.reason, source: "claim" });
+      issues.push({ id: `claim-${i}`, status: "claim_without_evidence", title: `"${c.text}" has no proof yet`, detail: c.reason, source: "claim", claimText: c.text });
     }
   });
 
@@ -70,4 +73,26 @@ export function overallVerdict(issues: Issue[]): "matches" | "review_needed" {
   return issues.some((i) => i.status === "mismatch" || i.status === "please_confirm" || i.status === "cannot_confirm")
     ? "review_needed"
     : "matches";
+}
+
+export type RecheckItem = { claim: string; stillThere: boolean };
+
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9%ऀ-ॿ]+/g, " ").trim();
+
+/** After the seller approves, checks whether each flagged claim is still in the text that will go live. */
+export function recheckListing(finalText: string, issues: Issue[]): RecheckItem[] {
+  const text = ` ${norm(finalText)} `;
+  return issues
+    .filter((i) => i.claimText)
+    .map((i) => ({ claim: i.claimText!, stillThere: text.includes(` ${norm(i.claimText!)} `) }));
+}
+
+const COLOUR_WORDS = /\b(?:(?:light|dark|deep|dusty|pale|bright|sky|navy|royal|teal|slate|sage|steel)[ -])?(?:blue|green|red|pink|purple|violet|yellow|orange|grey|gray|teal|navy|maroon|brown|beige|olive|turquoise|aqua|indigo)\b/i;
+
+/** When the shade check finds the AI image changed the colour, puts the real shade in place of the first colour word. */
+export function withTrueShade(text: string, trueShade: string): string {
+  const m = text.match(COLOUR_WORDS);
+  if (!m || m.index === undefined) return text;
+  const word = m.index === 0 ? trueShade[0].toUpperCase() + trueShade.slice(1) : trueShade;
+  return text.slice(0, m.index) + word + text.slice(m.index + m[0].length);
 }
