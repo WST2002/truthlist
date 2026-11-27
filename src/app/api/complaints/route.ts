@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { groupComplaints } from "@/lib/complaints";
+import { aiLimiter, clientId, tooMany } from "@/lib/rate-limit";
 
 export const maxDuration = 240;
 
@@ -9,6 +10,7 @@ const body = z.object({
 });
 
 export async function POST(request: Request) {
+  if (!aiLimiter.allow(clientId(request))) return tooMany();
   const parsed = body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return Response.json({ error: "Add the listing text and at least one customer message." }, { status: 400 });

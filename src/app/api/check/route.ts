@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { runCheck } from "@/lib/gemini";
+import { aiLimiter, clientId, tooMany } from "@/lib/rate-limit";
 
 export const maxDuration = 240;
 
@@ -16,6 +17,7 @@ const body = z.object({
 });
 
 export async function POST(request: Request) {
+  if (!aiLimiter.allow(clientId(request))) return tooMany();
   const parsed = body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return Response.json({ error: "Please add both photos and the listing caption." }, { status: 400 });
