@@ -16,7 +16,7 @@ test("a seller checks the shirt dress sample, decides every item, approves and r
   await expect(approve).toBeDisabled();
   const groups = page.getByRole("group", { name: /Decision for/ });
   const n = await groups.count();
-  for (let i = 0; i < n; i++) await groups.nth(i).getByRole("button", { name: "accept" }).click();
+  for (let i = 0; i < n; i++) await groups.nth(i).getByRole("button", { name: "Fix it" }).click();
   await expect(approve).toBeEnabled();
   await approve.click();
   const done = page.getByRole("status");
@@ -36,11 +36,11 @@ test("keeping an unproven claim is reported honestly after approval", async ({ p
   const groups = page.getByRole("group", { name: /Decision for/ });
   await expect(groups.first()).toBeVisible();
   const n = await groups.count();
-  for (let i = 0; i < n; i++) await groups.nth(i).getByRole("button", { name: "keep" }).click();
-  await page.getByLabel("After (you can edit)").fill("Grey-green shirt dress. True to size.");
+  for (let i = 0; i < n; i++) await groups.nth(i).getByRole("button", { name: "Keep as is" }).click();
+  await expect(page.getByLabel("After (you can edit)")).toHaveValue(/^Blue shirt dress.*Pure cotton\. True to size\. Perfect for summer\.$/);
   await page.getByRole("button", { name: "Approve listing" }).click();
   await expect(page.getByRole("status")).toContainText(/True to size. is still in your listing without proof/);
-  await expect(page.getByRole("status")).toContainText("Flagged claims kept by your choice: 1.");
+  await expect(page.getByRole("status")).toContainText("Flagged claims kept by your choice: 3.");
 });
 
 test("the tiered kurti sample shows no shade change", async ({ page }) => {
@@ -62,7 +62,7 @@ test("a checked and approved listing shows up in recent checks after a reload", 
   const groups = page.getByRole("group", { name: /Decision for/ });
   await expect(groups.first()).toBeVisible();
   const n = await groups.count();
-  for (let i = 0; i < n; i++) await groups.nth(i).getByRole("button", { name: "accept" }).click();
+  for (let i = 0; i < n; i++) await groups.nth(i).getByRole("button", { name: "Fix it" }).click();
   await page.getByRole("button", { name: "Approve listing" }).click();
   await page.reload();
   const recent = page.getByRole("region", { name: "Your recent checks" });
@@ -73,15 +73,15 @@ test("a checked and approved listing shows up in recent checks after a reload", 
   await expect(recent).toHaveCount(0);
 });
 
-test("the Hinglish switch changes the screens and is remembered", async ({ page }) => {
+test("the language dropdown switches to Hinglish and is remembered", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Show the app in Hinglish" }).click();
+  await page.getByLabel("Language").selectOption("hi");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("asli product se milti hai");
   await page.getByRole("button", { name: /Shirt dress/ }).click();
   await expect(page.getByText("Rang alag dikh raha hai")).toBeVisible();
   await expect(page.getByText(/“Pure cotton” ka abhi saboot nahi/)).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("button", { name: "Show the app in English" })).toBeVisible();
-  await page.getByRole("button", { name: "Show the app in English" }).click();
+  await expect(page.getByLabel("Bhasha")).toHaveValue("hi");
+  await page.getByLabel("Bhasha").selectOption("en");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("checks that it matches the product");
 });
