@@ -51,3 +51,10 @@ describe("waReply", () => {
     expect(text).toContain("*Reply you can send:*\nSorry, exchange kar dete hain.");
   });
 });
+
+describe("waReply for a message that is not about the product", () => {
+  it("says so plainly", () => {
+    const text = waReply({ transcript: "hello test", english: "A test", category: "other", linked_line: null, suggested_fix: "", customer_reply: "" }, [], false);
+    expect(text).toContain("does not look like a customer message about this product");
+  });
+});

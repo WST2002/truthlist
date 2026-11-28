@@ -1,4 +1,4 @@
-import type { VoiceResult } from "./voice";
+import { NOT_ABOUT_PRODUCT, notAboutProduct, type VoiceResult } from "./voice";
 
 const API = "https://api.telegram.org";
 
@@ -61,6 +61,8 @@ const CATEGORY_LABEL: Record<VoiceResult["category"], string> = {
 };
 
 export function formatReply(r: VoiceResult, lines: string[], usingDemo: boolean): string {
+  if (notAboutProduct(r)) return `🗣 "${r.transcript}"
+${NOT_ABOUT_PRODUCT}`;
   const out = [`🗣 "${r.transcript}"`, `Meaning: ${r.english}`, `Issue: ${CATEGORY_LABEL[r.category]}`];
   if (r.linked_line && lines[r.linked_line - 1]) out.push(`Likely linked to your line: "${lines[r.linked_line - 1]}"`);
   if (r.suggested_fix) out.push(`Suggested fix: ${r.suggested_fix}`);

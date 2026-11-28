@@ -9,4 +9,14 @@ describe.runIf(process.env.LIVE === "1")("understandMessage against real Gemini"
     expect(result.category === "fit" || result.category === "size").toBe(true);
     expect(lines[(result.linked_line ?? 0) - 1]).toMatch(/True to size/);
   }, 200_000);
+
+  it("does not invent a complaint when the message is not about the product", async () => {
+    const text = "C:/Program Files/Git/start";
+    const { result, model } = await understandMessage(DEMO_LISTING, { text });
+    console.log(model, result);
+    expect(result.transcript).toBe(text);
+    expect(result.category).toBe("other");
+    expect(result.linked_line).toBeNull();
+    expect(result.suggested_fix).toBe("");
+  }, 200_000);
 });

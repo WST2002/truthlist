@@ -39,6 +39,12 @@ describe("formatReply", () => {
     expect(text).toContain("delivery problem, not a listing problem");
     expect(text).toContain("demo listing");
   });
+
+  it("says plainly when a message is not about the product", () => {
+    const text = formatReply({ transcript: "C:/Program Files", english: "A file path", category: "other", linked_line: null, suggested_fix: "", customer_reply: "" }, [], false);
+    expect(text).toContain("does not look like a customer message about this product");
+    expect(text).not.toContain("Issue:");
+  });
 });
 
 describe("fixFromReply", () => {

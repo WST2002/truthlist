@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import type { VoiceResult } from "./voice";
+import { NOT_ABOUT_PRODUCT, notAboutProduct, type VoiceResult } from "./voice";
 
 const GRAPH = "https://graph.facebook.com/v21.0";
 
@@ -49,6 +49,8 @@ export function validSignature(rawBody: string, header: string | null, appSecret
 }
 
 export function waReply(r: VoiceResult, lines: string[], usingDemo: boolean): string {
+  if (notAboutProduct(r)) return `🗣 _${r.transcript}_
+${NOT_ABOUT_PRODUCT}`;
   const out = [`🗣 _${r.transcript}_`, `*Meaning:* ${r.english}`];
   if (r.linked_line && lines[r.linked_line - 1]) out.push(`*Likely linked to your listing:* "${lines[r.linked_line - 1]}"`);
   if (r.suggested_fix) out.push(`*Suggested fix:* ${r.suggested_fix}`);
