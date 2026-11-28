@@ -11,7 +11,7 @@ export function buildInstaPrompt(approved: string, lang: "en" | "hi"): string {
   return `Turn this approved product listing into an Instagram post caption for a small Indian seller.
 Approved listing: """${approved}"""
 Rules: use ONLY facts in the approved listing; never add fabric, size, price, offers or quality claims that are not in it.
-Write ${lang === "hi" ? "in Hinglish (Hindi in Roman letters)" : "in simple English"}, 3 to 5 short lines, 2 to 4 fitting emojis,
+Write ${lang === "hi" ? "in Hinglish: every line in Hindi written in Roman letters (for example \"Ye grey-green shirt dress hai\", \"order ke liye DM karein\"), even though the listing is in English; keep product words like shirt dress or high-low hem in English" : "in simple English"}, 3 to 5 short lines, 2 to 4 fitting emojis,
 end with one line saying the first photo is the real, unedited product photo, and a call to DM to order.
 Give 5 to 8 relevant hashtags (product type, colour, style, Indian fashion) that real shoppers search for: lowercase,
 real words joined without spaces (for example #shirtdress, #greygreen, #kurtilove), never a repeated or broken word.

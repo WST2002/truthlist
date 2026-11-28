@@ -11,6 +11,7 @@ describe.runIf(process.env.LIVE === "1")("makeInstaPost against real Gemini", ()
       console.log(model, text);
       expect(text).not.toMatch(/cotton|linen|silk|price|₹|offer|discount|true to size/i);
       for (const tag of hashtagsLine(post.hashtags).split(" ")) expect(tag).not.toMatch(/(\w{4,})\1/);
+      if (lang === "hi") expect(post.caption).toMatch(/\b(hai|hain|aur|ke|ki|ye|yeh|karein|kijiye|liye|saath|sath)\b/i);
     }, 200_000);
   }
 });
