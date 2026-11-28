@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { generateJson } from "./gemini";
+import { FAST_CHAIN, generateJson } from "./gemini";
 
 export const instaSchema = z.object({
   caption: z.string().describe("Instagram caption: short lines, 2-4 emojis, only facts from the approved listing"),
@@ -24,6 +24,6 @@ export function hashtagsLine(tags: string[]): string {
 }
 
 export async function makeInstaPost(approved: string, lang: "en" | "hi"): Promise<{ post: InstaPost; model: string }> {
-  const { data, model } = await generateJson([{ text: buildInstaPrompt(approved, lang) }], instaSchema, z.toJSONSchema(instaSchema));
+  const { data, model } = await generateJson([{ text: buildInstaPrompt(approved, lang) }], instaSchema, z.toJSONSchema(instaSchema), FAST_CHAIN);
   return { post: data, model };
 }

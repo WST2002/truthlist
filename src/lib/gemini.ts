@@ -5,6 +5,8 @@ import { buildCheckPrompt, type ListingInput } from "./prompts";
 
 // Strongest first. Busy models often hang instead of failing, so each gets a time limit.
 export const MODEL_CHAIN = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"] as const;
+/** Short text jobs (a caption, a one-fix rewrite) do not need the strongest model; a fast chain keeps them to seconds. */
+export const FAST_CHAIN = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"] as const;
 export const MODEL_TIMEOUT_MS: Record<string, number> = { "gemini-3.8-flash": 25_000, "gemini-3.7-flash": 25_000 };
 export const DEFAULT_TIMEOUT_MS = 45_000;
 const QUOTA_COOLDOWN_MS = 15 * 60_000;
@@ -51,10 +53,10 @@ export function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
 }
 
 /** Tries every model (strongest first) on every key until one returns JSON that matches the schema. */
-export async function generateJson<T>(parts: Part[], schema: z.ZodType<T>, jsonSchema: unknown): Promise<{ data: T; model: string }> {
+export async function generateJson<T>(parts: Part[], schema: z.ZodType<T>, jsonSchema: unknown, chain: readonly string[] = MODEL_CHAIN): Promise<{ data: T; model: string }> {
   const keys = apiKeys();
   let lastError: unknown = new Error("All Gemini models are cooling down after hitting their quota");
-  for (const model of MODEL_CHAIN) {
+  for (const model of chain) {
     for (const key of keys) {
       if (cooldown.isCooling(key, model)) continue;
       try {

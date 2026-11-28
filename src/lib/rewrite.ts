@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { generateJson } from "./gemini";
+import { FAST_CHAIN, generateJson } from "./gemini";
 
 export const rewriteSchema = z.object({ listing: z.string().describe("The full updated listing text") });
 
@@ -17,6 +17,6 @@ Return JSON only, matching the schema.`;
 
 /** Applies one accepted fix to the listing text. */
 export async function applyFix(listing: string, fix: string): Promise<string> {
-  const { data } = await generateJson([{ text: buildRewritePrompt(listing, fix) }], rewriteSchema, z.toJSONSchema(rewriteSchema));
+  const { data } = await generateJson([{ text: buildRewritePrompt(listing, fix) }], rewriteSchema, z.toJSONSchema(rewriteSchema), FAST_CHAIN);
   return data.listing.trim();
 }
