@@ -61,8 +61,19 @@ export function Checker() {
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (report) resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!report) return;
+    resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Give the result its own history entry, so the phone or browser Back button returns to the samples.
+    if (window.location.hash !== "#result") window.history.pushState(null, "", "#result");
   }, [report]);
+
+  useEffect(() => {
+    const onBack = () => {
+      if (window.location.hash !== "#result") scrollToSamples();
+    };
+    window.addEventListener("popstate", onBack);
+    return () => window.removeEventListener("popstate", onBack);
+  }, []);
 
   useEffect(() => {
     if (busy) progressRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -228,6 +239,9 @@ export function Checker() {
 
       {report && real && ai && (
         <section ref={resultRef} aria-labelledby="result" className="scroll-mt-4 space-y-5">
+          <button type="button" onClick={scrollToSamples} className="text-sm font-semibold text-accent-dark hover:underline">
+            {t("backToSamples")}
+          </button>
           <div className={`rounded-2xl p-5 ${verdict === "matches" ? "bg-ok-soft" : "bg-warn-soft"}`}>
             <h2 id="result" className="text-xl font-semibold">
               {verdict === "matches" ? t("verdictOk") : t("verdictReview")}
@@ -290,12 +304,25 @@ export function Checker() {
           />
 
           <VoiceNote key={`voice-${sampleId ?? "own"}`} listing={caption} sampleId={SAMPLES.find((x) => x.id === sampleId)?.complaints ? sampleId : undefined} />
+
+          <div className="flex flex-wrap gap-3">
+            <button type="button" onClick={scrollToSamples} className="rounded-xl border border-line bg-card px-4 py-2 text-sm font-semibold transition hover:border-accent">
+              {t("backToSamples")}
+            </button>
+            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="rounded-xl border border-line bg-card px-4 py-2 text-sm font-semibold transition hover:border-accent">
+              {t("backToTop")}
+            </button>
+          </div>
         </section>
       )}
       <ImpactCalc />
       <RecentChecks entries={history} onClear={() => saveHistory([])} />
     </div>
   );
+}
+
+function scrollToSamples() {
+  document.getElementById("samples-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function PhotoInput({ label, hint, image, onPick }: { label: string; hint: string; image: PreparedImage | null; onPick: (f: File | undefined) => void }) {

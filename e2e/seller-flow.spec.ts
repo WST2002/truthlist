@@ -111,3 +111,24 @@ test("the savings example uses the seller's own numbers", async ({ page }) => {
   await calc.getByLabel("Orders").fill("300");
   await expect(calc).toContainText("you save about ₹5,049 a month");
 });
+
+test("a seller can go back from a result to the samples, with the buttons and with the phone Back button", async ({ page }) => {
+  await page.goto("/");
+  const samples = page.getByRole("heading", { name: "Try a sample listing" });
+  await page.getByRole("button", { name: /Shirt dress/ }).click();
+  await expect(page.getByRole("heading", { name: "This listing needs a look before it goes live" })).toBeVisible();
+  await expect(page).toHaveURL(/#result$/);
+
+  await page.getByRole("button", { name: "← Back to samples" }).first().click();
+  await expect(samples).toBeInViewport();
+
+  await page.getByRole("button", { name: /Tiered kurti/ }).click();
+  await expect(page.getByText(/"short sleeves" does not match the photo/)).toBeVisible();
+  await page.goBack();
+  await expect(samples).toBeInViewport();
+  await expect(page).toHaveURL(/truthlist|localhost|127\.0\.0\.1/);
+
+  await page.getByRole("button", { name: "↑ Back to top" }).scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: "↑ Back to top" }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+});
