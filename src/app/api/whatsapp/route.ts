@@ -11,7 +11,7 @@ const listings = new Map<string, string>();
 
 function config() {
   const { WHATSAPP_TOKEN, WHATSAPP_PHONE_ID, WHATSAPP_VERIFY_TOKEN, WHATSAPP_APP_SECRET } = process.env;
-  return WHATSAPP_TOKEN && WHATSAPP_PHONE_ID && WHATSAPP_VERIFY_TOKEN && WHATSAPP_APP_SECRET
+  return WHATSAPP_TOKEN && WHATSAPP_PHONE_ID && WHATSAPP_VERIFY_TOKEN
     ? { token: WHATSAPP_TOKEN, phoneId: WHATSAPP_PHONE_ID, verify: WHATSAPP_VERIFY_TOKEN, secret: WHATSAPP_APP_SECRET }
     : null;
 }
@@ -50,7 +50,8 @@ export async function POST(request: Request) {
   const cfg = config();
   if (!cfg) return new Response("WhatsApp bot is not configured", { status: 503 });
   const raw = await request.text();
-  if (!validSignature(raw, request.headers.get("x-hub-signature-256"), cfg.secret)) return new Response("Forbidden", { status: 403 });
+  // With the app secret set, Meta's signature is checked; messages must always be addressed to our own number.
+  if (cfg.secret && !validSignature(raw, request.headers.get("x-hub-signature-256"), cfg.secret)) return new Response("Forbidden", { status: 403 });
   let body: unknown = null;
   try {
     body = JSON.parse(raw);
@@ -58,7 +59,7 @@ export async function POST(request: Request) {
     return new Response("Bad request", { status: 400 });
   }
   const wa = new WhatsApp(cfg.token, cfg.phoneId);
-  const msgs = messagesFrom(body);
+  const msgs = messagesFrom(body, cfg.phoneId);
   // Answer Meta at once and do the AI work after the response.
   if (msgs.length) after(() => Promise.all(msgs.map((m) => handle(wa, m))));
   return Response.json({ ok: true });

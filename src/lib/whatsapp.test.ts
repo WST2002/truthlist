@@ -10,6 +10,18 @@ describe("messagesFrom", () => {
     expect(messagesFrom(body)).toHaveLength(1);
     expect(messagesFrom({})).toEqual([]);
   });
+
+  it("keeps only messages sent to our own phone number when a phone ID is given", () => {
+    const body = {
+      entry: [{ changes: [
+        { value: { metadata: { phone_number_id: "111" }, messages: [msg({ text: { body: "ours" } })] } },
+        { value: { metadata: { phone_number_id: "999" }, messages: [msg({ text: { body: "forged" } })] } },
+        { value: { messages: [msg({ text: { body: "no metadata" } })] } },
+      ] }],
+    };
+    expect(messagesFrom(body, "111").map((m) => m.text?.body)).toEqual(["ours"]);
+    expect(messagesFrom(body)).toHaveLength(3);
+  });
 });
 
 describe("parseWaMessage", () => {

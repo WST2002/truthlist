@@ -20,9 +20,13 @@ export type WaCommand =
   | { kind: "ignore" };
 
 /** Messages from the webhook body (WhatsApp Cloud API shape). */
-export function messagesFrom(body: unknown): WaMessage[] {
-  const entries = (body as { entry?: { changes?: { value?: { messages?: WaMessage[] } }[] }[] })?.entry ?? [];
-  return entries.flatMap((e) => (e.changes ?? []).flatMap((c) => c.value?.messages ?? []));
+/** Messages in a Cloud API webhook body; with a phone ID, only those sent to that number. */
+export function messagesFrom(body: unknown, phoneId?: string): WaMessage[] {
+  type Value = { metadata?: { phone_number_id?: string }; messages?: WaMessage[] };
+  const entries = (body as { entry?: { changes?: { value?: Value }[] }[] })?.entry ?? [];
+  return entries.flatMap((e) =>
+    (e.changes ?? []).flatMap((c) => (phoneId && c.value?.metadata?.phone_number_id !== phoneId ? [] : c.value?.messages ?? [])),
+  );
 }
 
 export function parseWaMessage(m: WaMessage): WaCommand {
