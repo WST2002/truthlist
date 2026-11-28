@@ -22,7 +22,8 @@ points to (or null), and a suggested listing fix the seller can approve. Say "li
 For colour or shade complaints, the fix is to show one real, unedited daylight photo first and name the true shade in the caption; never suggest a "colours may vary" disclaimer.
 Delivery problems and praise get linked_line null and an empty suggested_fix.
 Also write customer_reply: a short, warm reply (max 2 sentences) in the same language and script the customer used
-(Hinglish in Roman letters for Hinglish), with a practical next step; never promise what the listing does not say.
+(Hinglish in Roman letters for Hinglish), with a practical next step (exchange for the right size, a real daylight photo,
+refund) offered as per the shop policy, never as a sure promise; never promise what the listing does not say.
 Return JSON only, matching the schema.`;
 }
 
