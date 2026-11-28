@@ -15,7 +15,7 @@ function Page() {
       <header className="mb-8">
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm font-semibold text-accent">TruthList</p>
-          <label className="flex items-center gap-2 rounded-full border border-line bg-card py-1 pl-3 pr-1 text-sm shadow-sm transition focus-within:border-accent hover:border-accent">
+          <label className="flex items-center gap-2 rounded-full border border-line bg-card py-1 pl-3 pr-1 text-sm shadow-sm transition focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/40 hover:border-accent">
             <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-accent">
               <circle cx="12" cy="12" r="10" />
               <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />

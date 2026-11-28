@@ -63,6 +63,8 @@ export function Checker() {
   useEffect(() => {
     if (!report) return;
     resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Move keyboard and screen-reader focus to the verdict, so the next Tab continues inside the result.
+    document.getElementById("result")?.focus({ preventScroll: true });
     // Give the result its own history entry, so the phone or browser Back button returns to the samples.
     if (window.location.hash !== "#result") window.history.pushState(null, "", "#result");
   }, [report]);
@@ -243,7 +245,7 @@ export function Checker() {
             {t("backToSamples")}
           </button>
           <div className={`rounded-2xl p-5 ${verdict === "matches" ? "bg-ok-soft" : "bg-warn-soft"}`}>
-            <h2 id="result" className="text-xl font-semibold">
+            <h2 id="result" tabIndex={-1} className="text-xl font-semibold outline-none">
               {verdict === "matches" ? t("verdictOk") : t("verdictReview")}
             </h2>
             <p className="mt-1 text-sm text-muted">
