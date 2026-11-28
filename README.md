@@ -15,6 +15,8 @@ Then the messages arrive: *"rang photo jaisa nahi"*, *"bahut tight hai"*. Parcel
 
 ## What TruthList does
 
+TruthList is the check step after an AI listing tool such as KartAI's Tanu: the tool creates the store image and caption, TruthList verifies them against the real product, and the seller approves what goes live.
+
 **Before the sale: verify**
 1. The seller adds the real phone photo, the AI store image and the caption (plus any facts they can prove, such as the fabric label or a size chart).
 2. Gemini describes the product in each image and lists only the differences a buyer would notice. Anything the AI image shows that the real photo cannot (a cropped hem, a hidden back) is marked *not in the real photo*.
