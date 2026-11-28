@@ -3,7 +3,11 @@ import { buildInstaPrompt, hashtagsLine } from "./insta";
 
 describe("hashtagsLine", () => {
   it("normalises hashtags into one line", () => {
-    expect(hashtagsLine(["#ShirtDress", "grey green", "##Ethnic", ""])).toBe("#ShirtDress #greygreen #Ethnic");
+    expect(hashtagsLine(["#ShirtDress", "grey green", "##Ethnic", ""])).toBe("#shirtdress #greygreen #ethnic");
+  });
+
+  it("drops duplicate hashtags and joins hyphenated words", () => {
+    expect(hashtagsLine(["#grey-green", "greygreen", "#ShirtDress", "#shirtdress"])).toBe("#greygreen #shirtdress");
   });
 });
 

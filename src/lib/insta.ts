@@ -13,11 +13,14 @@ Approved listing: """${approved}"""
 Rules: use ONLY facts in the approved listing; never add fabric, size, price, offers or quality claims that are not in it.
 Write ${lang === "hi" ? "in Hinglish (Hindi in Roman letters)" : "in simple English"}, 3 to 5 short lines, 2 to 4 fitting emojis,
 end with one line saying the first photo is the real, unedited product photo, and a call to DM to order.
-Give 5 to 8 relevant hashtags (product type, colour, style, Indian fashion). Return JSON only, matching the schema.`;
+Give 5 to 8 relevant hashtags (product type, colour, style, Indian fashion) that real shoppers search for: lowercase,
+real words joined without spaces (for example #shirtdress, #greygreen, #kurtilove), never a repeated or broken word.
+Return JSON only, matching the schema.`;
 }
 
 export function hashtagsLine(tags: string[]): string {
-  return tags.map((t) => `#${t.replace(/^#+/, "").replace(/\s+/g, "")}`).filter((t) => t.length > 1).join(" ");
+  const clean = tags.map((t) => `#${t.replace(/^#+/, "").replace(/[\s-]+/g, "").toLowerCase()}`).filter((t) => t.length > 1);
+  return [...new Set(clean)].join(" ");
 }
 
 export async function makeInstaPost(approved: string, lang: "en" | "hi"): Promise<{ post: InstaPost; model: string }> {
