@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { apiKeys, Cooldown, isQuotaError } from "./gemini";
+import { apiKeys, Cooldown, isQuotaError, withTimeout } from "./gemini";
 
 describe("apiKeys", () => {
   it("reads a comma-separated key pool, falling back to the single key", () => {
@@ -25,5 +25,15 @@ describe("Cooldown", () => {
     expect(c.isCooling("k2", "m")).toBe(false);
     t += 60_001;
     expect(c.isCooling("k1", "m")).toBe(false);
+  });
+});
+
+describe("withTimeout", () => {
+  it("rejects a call that never answers", async () => {
+    await expect(withTimeout(new Promise(() => {}), 50)).rejects.toThrow("timeout after 50 ms");
+  });
+
+  it("passes through a call that answers in time", async () => {
+    await expect(withTimeout(Promise.resolve("ok"), 50)).resolves.toBe("ok");
   });
 });

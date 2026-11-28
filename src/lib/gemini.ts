@@ -43,6 +43,13 @@ export class Cooldown {
 
 const cooldown = new Cooldown();
 
+/** Rejects with a timeout error when the call takes longer than ms, even if the SDK ignores its abort signal. */
+export function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error(`timeout after ${ms} ms`)), ms); });
+  return Promise.race([p, late]).finally(() => clearTimeout(timer));
+}
+
 /** Tries every model (strongest first) on every key until one returns JSON that matches the schema. */
 export async function generateJson<T>(parts: Part[], schema: z.ZodType<T>, jsonSchema: unknown): Promise<{ data: T; model: string }> {
   const keys = apiKeys();
@@ -51,16 +58,17 @@ export async function generateJson<T>(parts: Part[], schema: z.ZodType<T>, jsonS
     for (const key of keys) {
       if (cooldown.isCooling(key, model)) continue;
       try {
-        const response = await new GoogleGenAI({ apiKey: key }).models.generateContent({
+        const ms = MODEL_TIMEOUT_MS[model] ?? DEFAULT_TIMEOUT_MS;
+        const response = await withTimeout(new GoogleGenAI({ apiKey: key }).models.generateContent({
           model,
           contents: [{ role: "user", parts }],
           config: {
             responseMimeType: "application/json",
             responseJsonSchema: jsonSchema,
             temperature: 0.2,
-            abortSignal: AbortSignal.timeout(MODEL_TIMEOUT_MS[model] ?? DEFAULT_TIMEOUT_MS),
+            abortSignal: AbortSignal.timeout(ms),
           },
-        });
+        }), ms);
         return { data: schema.parse(JSON.parse(response.text ?? "")), model };
       } catch (err) {
         lastError = err;
