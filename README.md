@@ -33,6 +33,15 @@ Then the messages arrive: *"rang photo jaisa nahi"*, *"bahut tight hai"*. Parcel
 **What could this save you?**
 10. A small calculator turns the seller's own orders, return rate and cost per return (about Rs 561 per returned COD order, Razorpay) into a monthly estimate, clearly labelled as a worked example.
 
+## Honest by design
+
+TruthList is about listings that tell the truth, so its own answers follow the same rule:
+- It never invents a fact. When a fix needs a detail the seller has not given (a strap length, a chest size), the new listing gets a placeholder like **[add strap length]** and the seller is asked to fill it.
+- A claim without proof is called "no proof yet", never false, and a complaint is "likely linked" to a listing line, never "caused by" it.
+- A typed customer message is shown exactly as written. A message that is not about the product (a greeting, a test) gets a plain "this does not look like a customer message" instead of a made-up complaint.
+- Replies to customers offer an exchange or refund as per the shop policy, never a promise the seller has not made.
+- The seller decides every change: Fix it, I'll edit or Keep as is.
+
 ## Why two checks
 
 In our test, image comparison by a vision model alone missed shade changes under warm shop lighting; a colour measurement on the product pixels caught them. Calibrated on our test set with Gemini product boxes: changed shades measured 9 to 16, unchanged ones 3 to 5, so TruthList asks the seller to confirm the shade from 8 upwards.
