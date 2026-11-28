@@ -1,6 +1,8 @@
 export type Lang = "en" | "hi";
 
 const en = {
+  offline: "No internet connection. Check your connection and try again.",
+  tooManyMessages: "Paste up to 50 messages at a time.",
   notAnImage: "That file is not a photo. Please pick a JPG, PNG or WebP image.",
   impactTitle: "What could this save you?",
   impactText: "Put in your own numbers. Each return of a COD order costs about ₹561 (Razorpay, Oct 2026).",
@@ -159,6 +161,8 @@ const en = {
 export type Key = keyof typeof en;
 
 const hi: Record<Key, string> = {
+  offline: "Internet nahi chal raha. Connection check karke dobara try karo.",
+  tooManyMessages: "Ek baar me 50 messages tak paste karo.",
   notAnImage: "Ye file photo nahi hai. JPG, PNG ya WebP photo chuniye.",
   impactTitle: "Isse aapke kitne paise bachenge?",
   impactText: "Apne numbers daalo. COD order ka ek return lagbhag ₹561 ka padta hai (Razorpay, Oct 2026).",

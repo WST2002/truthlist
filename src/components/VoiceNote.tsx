@@ -5,6 +5,7 @@ import { whatsappLink } from "@/lib/report";
 import type { VoiceResult } from "@/lib/voice";
 import { WhatsAppIcon } from "./ComplaintsPanel";
 import { useLang } from "./LangContext";
+import { friendlyError } from "@/lib/errors";
 
 type Heard = { result: VoiceResult; lines: string[]; cached: boolean };
 const MAX_SECONDS = 60;
@@ -46,7 +47,7 @@ export function VoiceNote({ listing, sampleId }: { listing: string; sampleId?: s
       if (!res.ok) throw new Error(j.error ?? "Something went wrong.");
       setHeard({ result: j.result, lines: j.lines, cached: false });
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(friendlyError(e, t("offline")));
     } finally {
       setBusy(false);
     }

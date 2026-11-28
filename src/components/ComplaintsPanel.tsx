@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { ComplaintGroup } from "@/lib/complaints";
 import { whatsappLink } from "@/lib/report";
 import { useLang } from "./LangContext";
+import { friendlyError } from "@/lib/errors";
 
 type Grouped = { groups: ComplaintGroup[]; lines: string[]; cached: boolean };
 
@@ -20,6 +21,7 @@ export function ComplaintsPanel({ listing, sampleId, sampleMessages }: { listing
   async function run() {
     const messages = text.split("\n").map((m) => m.trim()).filter(Boolean);
     if (!messages.length) { setError(t("needMessages")); return; }
+    if (messages.length > 50) { setError(t("tooManyMessages")); return; }
     setBusy(true); setError(""); setData(null); setAccepted({});
     try {
       const usingSample = sampleId && sampleMessages && messages.join("\n") === sampleMessages.join("\n");
@@ -32,7 +34,7 @@ export function ComplaintsPanel({ listing, sampleId, sampleMessages }: { listing
       if (!res.ok) throw new Error(j.error ?? "Something went wrong.");
       setData({ groups: j.result.groups, lines: j.lines, cached: false });
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(friendlyError(e, t("offline")));
     } finally {
       setBusy(false);
     }

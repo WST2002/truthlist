@@ -142,3 +142,24 @@ test("a file that is not a photo gets a plain message, not a browser error", asy
     .setInputFiles({ name: "notes.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4 not a photo") });
   await expect(page.getByText("That file is not a photo. Please pick a JPG, PNG or WebP image.")).toBeVisible();
 });
+
+test("a seller without internet gets a plain message, not 'Failed to fetch'", async ({ page, context }) => {
+  await page.goto("/");
+  const real = page.locator("label").filter({ hasText: "Real photo of the product" }).locator("input[type=file]");
+  const ai = page.locator("label").filter({ hasText: "AI store image" }).locator("input[type=file]");
+  await real.setInputFiles("public/samples/FD85azMooDE-real.jpg");
+  await ai.setInputFiles("public/samples/FD85azMooDE-ai.jpg");
+  await page.getByLabel("Listing caption").fill("Pure cotton shirt dress.");
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Check this listing" }).click();
+  await expect(page.getByText("No internet connection. Check your connection and try again.")).toBeVisible();
+  await context.setOffline(false);
+});
+
+test("the caption stops at the length the check accepts and shows a counter", async ({ page }) => {
+  await page.goto("/");
+  const caption = page.getByLabel("Listing caption");
+  await caption.fill("a".repeat(2500));
+  await expect(caption).toHaveValue("a".repeat(2000));
+  await expect(page.getByText("2000/2000")).toBeVisible();
+});

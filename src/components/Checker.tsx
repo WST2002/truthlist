@@ -14,6 +14,7 @@ import { ListingCard } from "./ListingCard";
 import { useLang } from "./LangContext";
 import { RecentChecks } from "./RecentChecks";
 import { VoiceNote } from "./VoiceNote";
+import { friendlyError } from "@/lib/errors";
 
 type Report = { id: string; result: CheckResult; colour: ColourCheck | null; issues: Issue[]; model: string; cached: boolean };
 
@@ -124,7 +125,7 @@ export function Checker() {
       setSampleId(id);
       await run(r, a, s.caption, s.sellerFacts, id);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(friendlyError(e, t("offline")));
     } finally {
       setBusy(false);
     }
@@ -160,7 +161,7 @@ export function Checker() {
     try {
       await run(real, ai, caption, facts, sampleId);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(friendlyError(e, t("offline")));
     } finally {
       setBusy(false);
     }
@@ -209,9 +210,12 @@ export function Checker() {
           value={caption}
           onChange={(e) => { setCaption(e.target.value); setReport(null); }}
           rows={3}
+          maxLength={CAPTION_MAX}
+          aria-describedby="caption-count"
           placeholder={t("captionPlaceholder")}
           className="mt-1 w-full rounded-xl border border-line bg-paper p-3 text-base outline-none focus:border-accent"
         />
+        <p id="caption-count" className={`text-right text-xs ${caption.length >= CAPTION_MAX ? "text-warn font-semibold" : "text-muted"}`}>{caption.length}/{CAPTION_MAX}</p>
         <label className="mt-3 block text-sm font-medium" htmlFor="facts">{t("factsLabel")} <span className="font-normal text-muted">{t("factsOptional")}</span></label>
         <p id="facts-hint" className="text-xs text-muted">{t("factsHint")}</p>
         <textarea
@@ -219,6 +223,7 @@ export function Checker() {
           value={facts}
           onChange={(e) => { setFacts(e.target.value); setReport(null); }}
           rows={2}
+          maxLength={FACTS_MAX}
           placeholder={t("factsPlaceholder")}
           aria-describedby="facts-hint"
           className="mt-1 w-full rounded-xl border border-line bg-paper p-3 text-base outline-none focus:border-accent"
@@ -324,6 +329,10 @@ export function Checker() {
     </div>
   );
 }
+
+/** Same limits as the check API, so a seller can never type more than the server accepts. */
+const CAPTION_MAX = 2000;
+const FACTS_MAX = 1000;
 
 function scrollToSamples() {
   document.getElementById("samples-section")?.scrollIntoView({ behavior: "smooth", block: "start" });

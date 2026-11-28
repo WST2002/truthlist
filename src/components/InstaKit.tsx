@@ -5,6 +5,7 @@ import type { PreparedImage } from "@/lib/image-client";
 import { hashtagsLine, type InstaPost } from "@/lib/insta";
 import { drawPostCard } from "@/lib/post-card";
 import { useLang } from "./LangContext";
+import { friendlyError } from "@/lib/errors";
 
 export function InstaKit({ text, photo, shade }: { text: string; photo: PreparedImage; shade: { name: string; hex: string } | null }) {
   const { t, lang } = useLang();
@@ -22,7 +23,7 @@ export function InstaKit({ text, photo, shade }: { text: string; photo: Prepared
       if (!res.ok) throw new Error(j.error ?? "Something went wrong.");
       setPost(j.post);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(friendlyError(e, t("offline")));
     } finally {
       setBusy(false);
     }
