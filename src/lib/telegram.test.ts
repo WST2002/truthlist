@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fixFromReply, formatReply, LISTING_PREFIX, listingFromPinned, parseMessage } from "./telegram";
+import { fixFromReply, formatReply, LISTING_PREFIX, listingFromPinned, parseMessage, fixAppliedText } from "./telegram";
 
 const msg = (extra: object) => ({ message_id: 1, chat: { id: 7 }, ...extra });
 
@@ -52,5 +52,15 @@ describe("fixFromReply", () => {
     expect(fixFromReply('🗣 "tight"\nIssue: Fit\nSuggested fix: Change "True to size" to "Runs small"\n\nReply you can send:\nSorry')).toBe('Change "True to size" to "Runs small"');
     expect(fixFromReply("no fix here")).toBeNull();
     expect(fixFromReply(undefined)).toBeNull();
+  });
+});
+
+describe("fixAppliedText", () => {
+  it("asks the seller to fill a placeholder", () => {
+    expect(fixAppliedText("Bag.", "Bag with a strap ([add strap length]).")).toContain("Fill in the part in [brackets]");
+  });
+
+  it("stays short when nothing needs filling", () => {
+    expect(fixAppliedText("Bag.", "Tan bag.")).not.toContain("Fill in");
   });
 });

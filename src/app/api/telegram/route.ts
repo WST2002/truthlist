@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { applyFix } from "@/lib/rewrite";
-import { APPLY_FIX, APPLY_KEYBOARD, DEMO_LISTING, fixFromReply, LISTING_PREFIX, listingFromPinned, parseMessage, START_TEXT, Telegram, formatReply, type TgCallback, type TgMessage, type TgUpdate } from "@/lib/telegram";
+import { APPLY_FIX, APPLY_KEYBOARD, DEMO_LISTING, fixAppliedText, fixFromReply, LISTING_PREFIX, listingFromPinned, parseMessage, START_TEXT, Telegram, formatReply, type TgCallback, type TgMessage, type TgUpdate } from "@/lib/telegram";
 import { understandMessage } from "@/lib/voice";
 
 export const maxDuration = 240;
@@ -62,7 +62,7 @@ async function handleApply(tg: Telegram, cb: TgCallback) {
     await tg.clearKeyboard(chatId, msg.message_id).catch(() => undefined);
     const sent = await tg.send(chatId, `${LISTING_PREFIX}${updated}`);
     await tg.pin(chatId, sent.message_id).catch(() => undefined);
-    await tg.send(chatId, `✅ Fix applied. Your updated listing is pinned above.\n\nBefore: ${current}\nAfter: ${updated}`);
+    await tg.send(chatId, fixAppliedText(current, updated));
   } catch (err) {
     console.error("telegram apply failed", err);
     await tg.send(chatId, "Sorry, I could not update the listing right now. Please try again in a minute.");

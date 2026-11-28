@@ -60,6 +60,12 @@ const CATEGORY_LABEL: Record<VoiceResult["category"], string> = {
   other: "Other",
 };
 
+/** The message after a fix is applied; asks the seller to fill any [placeholder] we could not know. */
+export function fixAppliedText(before: string, after: string): string {
+  const fill = /\[[^\]]+\]/.test(after) ? "\n\nFill in the part in [brackets] with your real details before you post." : "";
+  return `✅ Fix applied. Your updated listing is pinned above.\n\nBefore: ${before}\nAfter: ${after}${fill}`;
+}
+
 export function formatReply(r: VoiceResult, lines: string[], usingDemo: boolean): string {
   if (notAboutProduct(r)) return `🗣 "${r.transcript}"
 ${NOT_ABOUT_PRODUCT}`;
