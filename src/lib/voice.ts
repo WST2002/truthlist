@@ -34,6 +34,8 @@ suggested_fix and customer_reply empty.
 Also write customer_reply: a short, warm reply (max 2 sentences) in the same language and script the customer used
 (Hinglish in Roman letters for Hinglish), with a practical next step (exchange for the right size, a real daylight photo,
 refund) offered as per the shop policy, never as a sure promise; never promise what the listing does not say.
+Whenever the reply mentions an exchange, return or refund, say in the reply that it is as per the shop policy
+(Hinglish: "shop policy ke hisaab se"), and never say "full refund".
 Return JSON only, matching the schema.`;
 }
 

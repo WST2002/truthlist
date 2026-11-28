@@ -19,4 +19,12 @@ describe.runIf(process.env.LIVE === "1")("understandMessage against real Gemini"
     expect(result.linked_line).toBeNull();
     expect(result.suggested_fix).toBe("");
   }, 200_000);
+
+  it("offers a return only as per the shop policy, never a sure full refund", async () => {
+    const listing = "Tan leather sling bag with an adjustable buckle strap. Handmade, genuine leather.";
+    const { result, model } = await understandMessage(listing, { text: "Strap bahut chhota hai aur leather ki smell plastic jaisi hai, paise wapas chahiye" });
+    console.log(model, result.customer_reply);
+    expect(result.customer_reply).toMatch(/policy/i);
+    expect(result.customer_reply).not.toMatch(/full refund/i);
+  }, 200_000);
 });
