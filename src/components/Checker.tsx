@@ -100,11 +100,13 @@ export function Checker() {
     if (!file) return;
     reset();
     setSampleId(undefined);
+    // A file that is not a photo (a PDF, a video) cannot be decoded, so the seller gets a plain message instead of a browser error.
+    if (!file.type.startsWith("image/")) return setError(t("notAnImage"));
     try {
       const img = await prepareImage(file);
       if (kind === "real") setReal(img); else setAi(img);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+    } catch {
+      setError(t("notAnImage"));
     }
   }
 

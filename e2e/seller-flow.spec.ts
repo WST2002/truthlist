@@ -132,3 +132,13 @@ test("a seller can go back from a result to the samples, with the buttons and wi
   await page.getByRole("button", { name: "↑ Back to top" }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
 });
+
+test("a file that is not a photo gets a plain message, not a browser error", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .locator("label")
+    .filter({ hasText: "Real photo of the product" })
+    .locator("input[type=file]")
+    .setInputFiles({ name: "notes.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4 not a photo") });
+  await expect(page.getByText("That file is not a photo. Please pick a JPG, PNG or WebP image.")).toBeVisible();
+});
