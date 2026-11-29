@@ -12,7 +12,8 @@ const listings = new Map<string, string>();
 function config() {
   const { WHATSAPP_TOKEN, WHATSAPP_PHONE_ID, WHATSAPP_VERIFY_TOKEN, WHATSAPP_APP_SECRET } = process.env;
   return WHATSAPP_TOKEN && WHATSAPP_PHONE_ID && WHATSAPP_VERIFY_TOKEN
-    ? { token: WHATSAPP_TOKEN, phoneId: WHATSAPP_PHONE_ID, verify: WHATSAPP_VERIFY_TOKEN, secret: WHATSAPP_APP_SECRET }
+    ? // Values pasted into a dashboard can carry a stray newline, which would make every phone ID comparison fail.
+      { token: WHATSAPP_TOKEN.trim(), phoneId: WHATSAPP_PHONE_ID.trim(), verify: WHATSAPP_VERIFY_TOKEN.trim(), secret: WHATSAPP_APP_SECRET?.trim() }
     : null;
 }
 
@@ -61,6 +62,7 @@ export async function POST(request: Request) {
   const wa = new WhatsApp(cfg.token, cfg.phoneId);
   const msgs = messagesFrom(body, cfg.phoneId);
   // Answer Meta at once and do the AI work after the response.
-  if (msgs.length) after(() => Promise.all(msgs.map((m) => handle(wa, m))));
+  // A send that fails (help text, saved listing) is logged instead of disappearing inside after().
+  if (msgs.length) after(() => Promise.all(msgs.map((m) => handle(wa, m).catch((err) => console.error("whatsapp reply failed", err)))));
   return Response.json({ ok: true });
 }
