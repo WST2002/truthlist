@@ -38,7 +38,7 @@ give them linked_line null and an empty suggested_fix. Every message belongs to 
 Also write customer_reply: a short, warm reply (max 2 sentences) the seller can send to these customers, in the same
 language and script most of these messages use: if most are Hinglish, reply in Hinglish in Roman letters, not English. Apologise where it fits and offer
 a practical next step (exchange for the right size, real daylight photo, refund as per the shop policy). Never promise
-anything the listing does not say, and never blame the customer. Whenever the reply mentions an exchange, return or refund,
+anything the listing does not say, and never blame the customer. Never confirm a fact the seller has not proven (for example "real leather", "pure cotton", "100%"); if customers ask about material or quality, say the seller will share the label or a real photo. Whenever the reply mentions an exchange, return or refund,
 say in the reply that it is as per the shop policy (Hinglish: "shop policy ke hisaab se"), and never say "full refund".
 Return JSON only, matching the schema.`;
 }

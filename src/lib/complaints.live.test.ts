@@ -15,6 +15,8 @@ describe.runIf(process.env.LIVE === "1")("groupComplaints against real Gemini", 
       expect(r).toMatch(/policy/i);
       expect(r).not.toMatch(/full refund/i);
     }
+    const leather = result.groups.find((g) => /asli|smell/i.test(g.quote));
+    expect(leather?.customer_reply ?? "").not.toMatch(/100\s*%|asli leather hai|genuine leather hai|real leather/i);
     const strap = result.groups.find((g) => g.linked_line && /strap/i.test(lines[g.linked_line - 1] ?? ""));
     expect(strap).toBeDefined();
   }, 200_000);
