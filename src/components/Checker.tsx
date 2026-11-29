@@ -256,7 +256,10 @@ export function Checker() {
               {verdict === "matches" ? t("verdictOk") : t("verdictReview")}
             </h2>
             <p className="mt-1 text-sm text-muted">
-              {t("summary", { n: report.issues.filter((i) => i.status !== "missing").length, d: report.colour?.deltaE ?? "n/a" })}
+              {(() => {
+                const n = report.issues.filter((i) => i.status !== "missing").length;
+                return t(n === 1 ? "summaryOne" : "summary", { n, d: report.colour?.deltaE ?? "n/a" });
+              })()}
               {report.cached ? t("savedSample") : t("liveNow")}
             </p>
           </div>

@@ -1,6 +1,7 @@
 export type Lang = "en" | "hi";
 
 const en = {
+  privacyLink: "Privacy policy",
   offline: "No internet connection. Check your connection and try again.",
   tooManyMessages: "Paste up to 50 messages at a time.",
   notAnImage: "That file is not a photo. Please pick a JPG, PNG or WebP image.",
@@ -86,6 +87,7 @@ const en = {
   verdictOk: "The AI image matches the real product",
   verdictReview: "This listing needs a look before it goes live",
   summary: "{n} things to check · shade distance {d}",
+  summaryOne: "1 thing to check · shade distance {d}",
   savedSample: " · saved result of a real check (sample)",
   liveNow: " · checked live just now",
   realPhoto: "Real photo",
@@ -161,6 +163,7 @@ const en = {
 export type Key = keyof typeof en;
 
 const hi: Record<Key, string> = {
+  privacyLink: "Privacy policy",
   offline: "Internet nahi chal raha. Connection check karke dobara try karo.",
   tooManyMessages: "Ek baar me 50 messages tak paste karo.",
   notAnImage: "Ye file photo nahi hai. JPG, PNG ya WebP photo chuniye.",
@@ -246,6 +249,7 @@ const hi: Record<Key, string> = {
   verdictOk: "AI photo asli product se milti hai",
   verdictReview: "Live karne se pehle is listing ko dekh lo",
   summary: "{n} cheezein check karni hain · rang ka farak {d}",
+  summaryOne: "1 cheez check karni hai · rang ka farak {d}",
   savedSample: " · asli check ka save kiya result (sample)",
   liveNow: " · abhi live check hua",
   realPhoto: "Asli photo",

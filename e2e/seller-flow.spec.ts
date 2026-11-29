@@ -54,6 +54,7 @@ test("the tiered kurti sample shows no shade change", async ({ page }) => {
   await page.getByRole("button", { name: /Tiered kurti/ }).click();
   await expect(page.getByText(/"short sleeves" does not match the photo/)).toBeVisible();
   await expect(page.getByText("Shade looks different")).toHaveCount(0);
+  await expect(page.getByText(/^1 thing to check · shade distance/)).toBeVisible();
 });
 
 test("checking without photos asks for them", async ({ page }) => {

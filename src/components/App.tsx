@@ -54,7 +54,7 @@ function Page() {
         </ol>
       </header>
       <Checker />
-      <footer className="mt-12 border-t border-line pt-6 text-sm text-muted">{t("footer")}</footer>
+      <footer className="mt-12 border-t border-line pt-6 text-sm text-muted">{t("footer")} · <a className="underline" href="/privacy">{t("privacyLink")}</a></footer>
     </main>
   );
 }
