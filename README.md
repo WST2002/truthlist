@@ -37,7 +37,7 @@ Small Instagram and WhatsApp sellers now turn a plain phone photo into a polishe
 Then the messages arrive: *"rang photo jaisa nahi"*, *"bahut tight hai"*. Parcels come back, and the seller has no idea which line of the listing caused it.
 
 - Poor product data costs Indian e-commerce about ₹5,000 crore a year, with about ₹1,900 crore in return-related costs (GS1 India and Kanvic, Feb 2026).
-- In our own test, 19 real product photos turned into AI store images with the instruction "keep it the same product" came back changed in **8 of 19** cases (7 redrawn prints, 4 invented parts, 3 shade shifts).
+- In my own test, 19 real product photos turned into AI store images with the instruction "keep it the same product" came back changed in **8 of 19** cases (7 redrawn prints, 4 invented parts, 3 shade shifts; some had more than one).
 
 ## What TruthList does
 
@@ -72,7 +72,7 @@ TruthList is about listings that tell the truth, so its own answers follow the s
 
 ## Why two checks
 
-In our test, image comparison by a vision model alone missed shade changes under warm shop lighting; a colour measurement on the product pixels caught them. Calibrated on our test set with Gemini product boxes: changed shades measured 9 to 16, unchanged ones 3 to 5, so TruthList asks the seller to confirm the shade from 8 upwards.
+In my test, image comparison by a vision model alone missed shade changes under warm shop lighting; a colour measurement on the product pixels caught them. Calibrated on my test set with Gemini product boxes: changed shades measured 9 to 16, unchanged ones 3 to 5, so TruthList asks the seller to confirm the shade from 8 upwards.
 
 ## How it is built
 
