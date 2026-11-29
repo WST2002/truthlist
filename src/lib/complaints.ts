@@ -33,7 +33,7 @@ Group the messages by the product issue they describe. For each group give: a sh
 category, count, the message numbers, one short original quote (unchanged), the listing line it most likely
 points to (or null), and a suggested listing fix the seller can approve.
 Say "likely linked", never "caused by". Write suggested_fix as one instruction that starts with a verb (Change, Add, Remove, Show) and quotes the listing words to change; do not repeat the "likely linked" note and never mention line numbers.
-For colour or shade complaints, the fix is to show one real, unedited daylight photo first and name the true shade in the caption; never suggest a "colours may vary" disclaimer. Delivery or courier problems and praise are not listing problems:
+For colour or shade complaints, the fix is to show one real, unedited daylight photo first and name the true shade in the caption; never suggest a "colours may vary" disclaimer. Delivery or courier problems and praise are not listing problems (a happy message is category "praise" even when it mentions colour or fit):
 give them linked_line null and an empty suggested_fix. Every message belongs to exactly one group.
 Also write customer_reply: a short, warm reply (max 2 sentences) the seller can send to these customers, in the same
 language and script most of these messages use: if most are Hinglish, reply in Hinglish in Roman letters, not English. Apologise where it fits and offer
@@ -43,8 +43,15 @@ say in the reply that it is as per the shop policy (Hinglish: "shop policy ke hi
 Return JSON only, matching the schema.`;
 }
 
+/** Praise and delivery problems are not listing problems: they never point to a listing line or get a fix. */
+export function cleanGroups(result: ComplaintsResult): ComplaintsResult {
+  return {
+    groups: result.groups.map((g) => (g.category === "praise" || g.category === "delivery" ? { ...g, linked_line: null, suggested_fix: "" } : g)),
+  };
+}
+
 export async function groupComplaints(listing: string, messages: string[]): Promise<{ result: ComplaintsResult; lines: string[]; model: string }> {
   const lines = listingLines(listing);
   const { data, model } = await generateJson([{ text: buildComplaintsPrompt(lines, messages) }], complaintsResultSchema, z.toJSONSchema(complaintsResultSchema));
-  return { result: data, lines, model };
+  return { result: cleanGroups(data), lines, model };
 }
