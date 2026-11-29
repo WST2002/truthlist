@@ -1,5 +1,5 @@
 import type { CheckResult } from "./check-schema";
-import { shadeName, type ColourCheck } from "./colour";
+import { shadePair, type ColourCheck } from "./colour";
 
 export type IssueStatus = "mismatch" | "please_confirm" | "claim_without_evidence" | "cannot_confirm" | "missing";
 
@@ -32,8 +32,9 @@ export function buildIssues(result: CheckResult, colour: ColourCheck | null): Is
   const issues: Issue[] = [];
 
   if (colour?.flagged && !result.findings.some((f) => f.area === "colour" && f.status === "mismatch")) {
-    const realShade = colour.real[0] ? shadeName(colour.real[0].hex) : "the real colour";
-    const aiShade = colour.ai[0] ? shadeName(colour.ai[0].hex) : "another colour";
+    const pair = colour.real[0] && colour.ai[0] ? shadePair(colour.real[0].hex, colour.ai[0].hex) : null;
+    const realShade = pair?.real ?? "the real colour";
+    const aiShade = pair?.ai ?? "another colour";
     issues.push({
       id: "shade",
       status: "please_confirm",

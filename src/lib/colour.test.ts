@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { compareColour, kmeans, shadeName, type Box, type Pixels } from "./colour";
+import { compareColour, kmeans, shadeName, shadePair, type Box, type Pixels } from "./colour";
 
 async function load(file: string): Promise<Pixels> {
   const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -48,5 +48,16 @@ describe("shadeName", () => {
     expect(shadeName("#1f2a5a")).toBe("navy blue");
     expect(shadeName("#808080")).toBe("grey");
     expect(shadeName("#800080")).toBe("purple");
+  });
+});
+
+describe("shadePair", () => {
+  it("keeps different names as they are", () => {
+    expect(shadePair("#6a6e68", "#6e93ac")).toEqual({ real: "grey-green", ai: "dusty blue" });
+  });
+
+  it("never names both images the same shade: says how the AI shade differs", () => {
+    expect(shadePair("#c04a1a", "#e8784a")).toEqual({ real: "orange", ai: "lighter orange" });
+    expect(shadePair("#e8784a", "#c04a1a")).toEqual({ real: "orange", ai: "darker orange" });
   });
 });

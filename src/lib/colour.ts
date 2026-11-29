@@ -114,3 +114,16 @@ export function shadeName(hex: string): string {
   if (chroma < 22) return `${tone}dusty ${family}`.trim();
   return `${tone}${family}`.trim();
 }
+
+/** Shade names for the real and AI colours; when both get the same name, says how the AI shade differs. */
+export function shadePair(realHex: string, aiHex: string): { real: string; ai: string } {
+  const real = shadeName(realHex);
+  const ai = shadeName(aiHex);
+  if (real !== ai) return { real, ai };
+  const r = toLch(realHex);
+  const a = toLch(aiHex);
+  const dl = (a?.l ?? 0) - (r?.l ?? 0);
+  const dc = (a?.c ?? 0) - (r?.c ?? 0);
+  if (Math.abs(dl) >= Math.abs(dc)) return { real, ai: `${dl > 0 ? "lighter" : "darker"} ${ai}` };
+  return { real, ai: `${dc > 0 ? "brighter" : "more muted"} ${ai}` };
+}
