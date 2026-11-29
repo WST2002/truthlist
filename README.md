@@ -30,7 +30,7 @@ TruthList is the check step after an AI listing tool such as KartAI's Tanu: the 
 8. Got a voice note? Record it in the browser or upload the WhatsApp voice note. TruthList listens, tells you what the customer said and which listing words it points to, suggests a fix and a reply (WhatsApp or read aloud).
 
 **On Telegram and WhatsApp**
-9. Sellers forward a customer's voice note or message to the TruthList bot. It replies with what the customer said, the issue, the listing line it most likely points to and a fix. On Telegram (@TruthListCheck_Bot) the current listing is kept in the chat's pinned message (`/listing your caption`), so the bot needs no database. Each answer with a fix has an *Apply this fix to my listing* button: TruthList rewrites the pinned listing with only that fix and shows before and after. A WhatsApp Cloud API webhook does the same on WhatsApp.
+9. Sellers forward a customer's voice note or message to the TruthList bot. It replies with what the customer said, the issue, the listing line it most likely points to and a fix. On Telegram (@TruthListCheck_Bot) the current listing is kept in the chat's pinned message (`/listing your caption`), so the bot needs no database. Each answer with a fix has an *Apply this fix to my listing* button: TruthList rewrites the pinned listing with only that fix and shows before and after. The same message flow is built for WhatsApp on the Cloud API (webhook route `/api/whatsapp`, without the Apply button).
 
 **What could this save you?**
 10. A small calculator turns the seller's own orders, return rate and cost per return (about Rs 561 per returned COD order, Razorpay) into a monthly estimate, clearly labelled as a worked example.
@@ -38,7 +38,7 @@ TruthList is the check step after an AI listing tool such as KartAI's Tanu: the 
 ## Honest by design
 
 TruthList is about listings that tell the truth, so its own answers follow the same rule:
-- It never invents a fact. When a fix needs a detail the seller has not given (a strap length, a chest size), the new listing gets a placeholder like **[add strap length]** and the seller is asked to fill it.
+- It does not make up details. When a fix needs a detail the seller has not given (a strap length, a chest size), the new listing gets a placeholder like **[add strap length]** and the seller is asked to fill it.
 - A claim without proof is called "no proof yet", never false, and a complaint is "likely linked" to a listing line, never "caused by" it.
 - A typed customer message is shown exactly as written. A message that is not about the product (a greeting, a test) gets a plain "this does not look like a customer message" instead of a made-up complaint.
 - Replies to customers offer an exchange or refund as per the shop policy, never a promise the seller has not made.
