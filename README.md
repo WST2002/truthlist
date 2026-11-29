@@ -4,6 +4,32 @@
 
 Live: **https://truthlist.vercel.app** (no login; tap a sample listing to see it work in seconds)
 
+Demo video (2:55): **https://youtu.be/joF88nJgiTU**
+
+## How to use it (2 minutes)
+
+**Try a sample first (instant)**
+1. Open https://truthlist.vercel.app on your phone or laptop.
+2. Under **Try a sample listing**, tap **Shirt dress**.
+3. Read the result: the shade changed (real grey-green vs AI dusty blue, fabric shown side by side) and "Pure cotton" / "True to size" have no proof yet.
+4. For each point, tap **Fix it**, **I'll edit** or **Keep as is**, then tap **Approve listing**.
+5. Tap **Copy**, **Share on WhatsApp**, or **Write Instagram caption** and **Make post image**.
+6. Scroll to **What are customers telling you?** and tap **Group the messages**, then try **Try a sample voice note**.
+7. Switch to **Hinglish** from the Language menu at the top right.
+
+**Check your own listing**
+1. Tap **Check my listing**.
+2. Add the **real photo** you took and the **AI store image**, type the **caption**, and add any facts you can prove (fabric label, size chart).
+3. Tap **Check this listing** and wait up to a minute.
+4. Decide on each point, approve, and share.
+
+**Use the Telegram bot**
+1. Open **https://t.me/TruthListCheck_Bot** and tap **Start**.
+2. Send your listing: `/listing Pure cotton kurti, true to size, sky blue with white flowers`
+3. Forward a customer's message or voice note, for example "Didi kurti bahut tight hai".
+4. The bot replies with what the customer said, the listing words it points to, a fix and a reply to send.
+5. Tap **Apply this fix to my listing** to update your pinned listing.
+
 ## The problem
 
 Small Instagram and WhatsApp sellers now turn a plain phone photo into a polished store image with AI. The image looks great, but it does not always show the product they will ship: the shade drifts, prints get redrawn, and parts the real photo never showed (a hem, the full length, the back) get invented. Captions add claims like "pure cotton" or "true to size" that nobody checked.
