@@ -2,9 +2,11 @@
 
 **AI can make a listing beautiful. TruthList checks that it matches the product.**
 
-Live: **https://truthlist.vercel.app** (no login; tap a sample listing to see it work in seconds)
+Live: **[truthlist.vercel.app](https://truthlist.vercel.app)** (no login; tap a sample listing to see it work in seconds)
 
-Demo video (2:55): **https://youtu.be/joF88nJgiTU**
+Demo video (2:55): **[youtu.be/joF88nJgiTU](https://youtu.be/joF88nJgiTU)**
+
+Built in the Code to Cart buildathon: first commit 28 Nov 2026, 00:01 IST.
 
 ## How to use it (2 minutes)
 
@@ -48,15 +50,15 @@ TruthList is the check step after any AI listing tool: the tool creates the stor
 2. Gemini describes the product in each image and lists only the differences a buyer would notice. Anything the AI image shows that the real photo cannot (a cropped hem, a hidden back) is marked *not in the real photo*.
 3. A colour check measures the product's main colours in both images (CIEDE2000 in Lab) and flags a shade change, with fabric crops side by side as evidence.
 4. Every caption claim is sorted into *visible* (colour, print, sleeves) or *needs proof* (fabric, fit). Claims without proof are marked *claim without evidence*, never "false".
-5. TruthList writes corrected listing text using only what the real photo shows and the facts given, with the real shade named (for example "grey-green", not the AI image's "blue"). The seller decides on each item (Accept / Edit / Keep) and approves the final text. *Keep* never turns a problem into a pass.
+5. TruthList writes corrected listing text using only what the real photo shows and the facts given, with the real shade named (for example "grey-green", not the AI image's "blue"). The seller decides on each item (Fix it / I'll edit / Keep as is) and approves the final text. *Keep* never turns a problem into a pass.
 6. After approval, a re-check shows which flagged claims are gone and which the seller chose to keep. The listing can be shared on WhatsApp in one tap, and TruthList writes an Instagram caption from the approved text only and makes a square post image with the real photo, a "Real photo" badge and the true shade.
 
 **After the sale: learn**
 7. Paste customer DMs in Hinglish, Hindi or English. TruthList groups them, shows an original quote for each group and the listing words they most likely point to ("5 of 15 messages: runs small, likely linked to *True to size*"), suggests a fix to accept, and writes a short reply in the customers' own language that opens in WhatsApp with one tap. Delivery problems and praise are kept apart.
 8. Got a voice note? Record it in the browser or upload the WhatsApp voice note. TruthList listens, tells you what the customer said and which listing words it points to, suggests a fix and a reply (WhatsApp or read aloud).
 
-**On Telegram and WhatsApp**
-9. Sellers forward a customer's voice note or message to the TruthList bot. It replies with what the customer said, the issue, the listing line it most likely points to and a fix. On Telegram (@TruthListCheck_Bot) the current listing is kept in the chat's pinned message (`/listing your caption`), so the bot needs no database. Each answer with a fix has an *Apply this fix to my listing* button: TruthList rewrites the pinned listing with only that fix and shows before and after. The same message flow is built for WhatsApp on the Cloud API (webhook route `/api/whatsapp`, without the Apply button).
+**On Telegram**
+9. Sellers forward a customer's voice note or message to the TruthList bot. It replies with what the customer said, the issue, the listing line it most likely points to and a fix. On Telegram (@TruthListCheck_Bot) the current listing is kept in the chat's pinned message (`/listing your caption`), so the bot needs no database. Each answer with a fix has an *Apply this fix to my listing* button: TruthList rewrites the pinned listing with only that fix and shows before and after. The same message flow is also built for WhatsApp on the Cloud API (webhook route `/api/whatsapp`); it goes live there once Meta approves the business account.
 
 **What could this save you?**
 10. A small calculator turns the seller's own orders, return rate and cost per return (about Rs 561 per returned COD order, Razorpay) into a monthly estimate, clearly labelled as a worked example.
@@ -72,7 +74,7 @@ TruthList is about listings that tell the truth, so its own answers follow the s
 
 ## Why two checks
 
-In my test, image comparison by a vision model alone missed shade changes under warm shop lighting; a colour measurement on the product pixels caught them. Calibrated on my test set with Gemini product boxes: changed shades measured 9 to 16, unchanged ones 3 to 5, so TruthList asks the seller to confirm the shade from 8 upwards.
+In my test, image comparison by a vision model alone missed shade changes under warm shop lighting; a colour measurement on the product pixels flagged them. Calibrated on my test set with Gemini product boxes: changed shades measured 9 to 16, unchanged ones 3 to 5, so TruthList asks the seller to confirm the shade from 8 upwards.
 
 ## How it is built
 
@@ -83,7 +85,7 @@ In my test, image comparison by a vision model alone missed shade changes under 
 | Colour check | In the browser with culori: product box from Gemini, skin-like pixels removed, k-means (k = 3) in Lab, matched clusters, weighted CIEDE2000 |
 | Photos | Resized in the browser (EXIF rotation applied) so uploads stay small |
 | Telegram | Webhook route that checks Telegram's secret header, answers at once and does the AI work after the response; voice notes (OGG/Opus) go straight to Gemini as audio |
-| Samples | Real product photos (Unsplash licence) with the AI store images made from them, and saved real check results so the demo works even when the AI is busy |
+| Samples | Real product photos (Unsplash licence) with the AI store images made from them, and saved real check results so the demo works even when the AI is busy; the customer messages in the samples are written for the demo |
 
 ## Run it locally
 
